@@ -49,7 +49,16 @@ const byte eeAddressSmartieArmServoStop3 = 36;      // uint8_t (1 byte)
 const byte eeAddressSmartieHopperServoStop1 = 37;     // uint8_t (1 byte)
 const byte eeAddressSmartieHopperServoStop2 = 38;     // uint8_t (1 byte)
 
+// Assign the pin numbers
+const int LEDTransistor = 2;
+
 void setup() {
+
+  // Setup the transistor pins
+  pinMode(LEDTransistor, OUTPUT);
+
+  // Turn on the LED lights
+  digitalWrite(LEDTransistor, HIGH);
 
   // Begin a serial channel
   Serial.begin(9600);
@@ -290,7 +299,6 @@ void printSmartieArmServoCalibrationMenu() {
       break;
   }
 }
-
 
 // A function for printing the smartie hopper servo calibration menu
 void printSmartieHopperServoCalibrationMenu() {
