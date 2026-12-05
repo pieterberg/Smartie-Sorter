@@ -682,10 +682,10 @@ void printSmartieHopperServoCalibrationMenu() {
       calibrateSmartieHopperServoStop2();
       break;
     case '3':
-
+      ViewSmartieHopperServoStop1();
       break;
     case '4':
-
+      ViewSmartieHopperServoStop2();
       break;
     case '5': 
       printServoCalibrationMenu();
@@ -846,6 +846,76 @@ void calibrateSmartieHopperServoStop2() {
   printDivider();
 
   // Return to the Smartie Hopper Servo calibration menu
+  printSmartieHopperServoCalibrationMenu();
+}
+
+// A function for viewing the calibrated 1st stop of the Smartie Hopper Servo
+void ViewSmartieHopperServoStop1() {
+
+  // Create a variable for keeping track of the selected option
+  char current_selection = '0';
+
+  // Print the introduction
+  Serial.println(F("Now viewing the calibrated 1st stop of the Smartie Hopper Servo"));
+  Serial.println();
+
+  // View the calibrated 1st stop of the Smartie Hopper Servo
+  uint16_t current_position;
+  EEPROM.get(eeAddressSmartieHopperServoStop1, current_position);
+  smartieHopperServo.attach(smartieHopperServoPin);
+  smartieHopperServo.writeMicroseconds(current_position);
+ 
+  // Print the list of options
+  Serial.println(F("Please select an option..."));
+  Serial.println();
+  Serial.println(F("   1. Return to the Smartie Hopper Servo calibration menu")); 
+  Serial.println();
+
+  // Read the selected navigational option
+  do {
+    current_selection = Serial.read();
+  } while (current_selection != '1');
+
+  // Detach the Smartie Hopper Servo
+  smartieHopperServo.detach(); 
+
+  // Return to the Smartie Hopper Servo calibration menu
+  printDivider();
+  printSmartieHopperServoCalibrationMenu();
+}
+
+// A function for viewing the calibrated 2nd stop of the Smartie Hopper Servo
+void ViewSmartieHopperServoStop2() {
+
+  // Create a variable for keeping track of the selected option
+  char current_selection = '0';
+
+  // Print the introduction
+  Serial.println(F("Now viewing the calibrated 2nd stop of the Smartie Hopper Servo"));
+  Serial.println();
+
+  // View the calibrated 2nd stop of the Smartie Hopper Servo
+  uint16_t current_position;
+  EEPROM.get(eeAddressSmartieHopperServoStop2, current_position);
+  smartieHopperServo.attach(smartieHopperServoPin);
+  smartieHopperServo.writeMicroseconds(current_position);
+ 
+  // Print the list of options
+  Serial.println(F("Please select an option..."));
+  Serial.println();
+  Serial.println(F("   1. Return to the Smartie Hopper Servo calibration menu")); 
+  Serial.println();
+
+  // Read the selected navigational option
+  do {
+    current_selection = Serial.read();
+  } while (current_selection != '1');
+
+  // Detach the Smartie Hopper Servo
+  smartieHopperServo.detach(); 
+
+  // Return to the Smartie Hopper Servo calibration menu
+  printDivider();
   printSmartieHopperServoCalibrationMenu();
 }
 
