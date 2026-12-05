@@ -676,10 +676,10 @@ void printSmartieHopperServoCalibrationMenu() {
   // Call the selected option
   switch (current_selection) {
     case '1':
-      
+      calibrateSmartieHopperServoStop1();
       break;
     case '2':
-      
+      calibrateSmartieHopperServoStop2();
       break;
     case '3':
 
@@ -693,6 +693,160 @@ void printSmartieHopperServoCalibrationMenu() {
     case '6':
       break;
   }
+}
+
+// A function for calibrating the 1st stop of the Smartie Hopper Servo
+void calibrateSmartieHopperServoStop1() {
+
+  // Create a variable for keeping track of the selected option
+  char current_selection = '0';
+
+  // The Savöx SH 0255 MG micro servo has an operating range of 1000 µs to 2000 µs (90°)
+  // and a maximum range of 800 µs to 2200 µs (145°)
+  uint16_t current_position = 2000;  // [µs]
+
+  // Initialise the Smartie Hopper Servo to 2000 µs
+  smartieHopperServo.attach(smartieHopperServoPin);
+  smartieHopperServo.writeMicroseconds(current_position);
+
+  // Print the introduction
+  Serial.println(F("Smartie Hopper Servo stop 1 calibration"));
+  Serial.println();
+ 
+  // Print the list of calibration options
+  Serial.println(F("Please select an option..."));
+  Serial.println();
+  Serial.println(F("   1. 10 µs anti-clockwise")); 
+  Serial.println(F("   2.  5 µs anti-clockwise"));
+  Serial.println(F("   3. 10 µs clockwise")); 
+  Serial.println(F("   4.  5 µs clockwise"));
+  Serial.println(F("   5. Abort calibration"));
+  Serial.println(F("   6. Confirm and save"));
+  Serial.println();
+
+  do {
+    // Read the selected option
+    current_selection = Serial.read();
+
+    // Perform the selected action
+    switch (current_selection) {
+      case '1':
+        current_position -= 10;
+        smartieHopperServo.writeMicroseconds(current_position);
+        break;
+      case '2':
+        current_position -= 5;
+        smartieHopperServo.writeMicroseconds(current_position);
+        break;
+      case '3':
+        current_position += 10;
+        smartieHopperServo.writeMicroseconds(current_position);
+        break;
+      case '4':
+        current_position += 5;
+        smartieHopperServo.writeMicroseconds(current_position);
+        break;
+      case '5': 
+        smartieHopperServo.detach();
+        Serial.println(F("Calibration aborted"));
+        Serial.println();
+        break;
+      case '6':
+        // Save the calibrated position in the EEPROM
+        smartieHopperServo.detach();       
+        EEPROM.put(eeAddressSmartieHopperServoStop1, current_position);
+        Serial.println(F("Calibration successful"));
+        Serial.println();
+        break;
+    }
+  } while ((current_selection != '5') && (current_selection != '6'));
+
+  // Print a divider
+  printDivider();
+
+  // Return to the Smartie Hopper Servo calibration menu
+  printSmartieHopperServoCalibrationMenu();
+}
+
+// A function for calibrating the 2nd stop of the Smartie Hopper Servo
+void calibrateSmartieHopperServoStop2() {
+
+  // Create a variable for keeping track of the selected option
+  char current_selection = '0';
+
+  // Initialise the Smartie Hopper Servo to the 1st stop
+  uint16_t current_position;
+  EEPROM.get(eeAddressSmartieHopperServoStop1, current_position);
+  smartieHopperServo.attach(smartieHopperServoPin);
+  smartieHopperServo.writeMicroseconds(current_position);
+
+  // Print the introduction
+  Serial.println(F("Smartie Hopper Servo stop 2 calibration"));
+  Serial.println();
+ 
+  // Print the list of calibration options
+  Serial.println(F("Please select an option..."));
+  Serial.println();
+  Serial.println(F("   1. 100 µs anti-clockwise")); 
+  Serial.println(F("   2.  50 µs anti-clockwise"));
+  Serial.println(F("   3.   5 µs anti-clockwise"));
+  Serial.println(F("   4. 100 µs clockwise")); 
+  Serial.println(F("   5.  50 µs clockwise"));
+  Serial.println(F("   6.   5 µs clockwise"));
+  Serial.println(F("   7. Abort calibration"));
+  Serial.println(F("   8. Confirm and save"));
+  Serial.println();
+
+  do {
+    // Read the selected option
+    current_selection = Serial.read();
+
+    // Perform the selected action
+    switch (current_selection) {
+      case '1':
+        current_position -= 100;
+        smartieHopperServo.writeMicroseconds(current_position);
+        break;
+      case '2':
+        current_position -= 50;
+        smartieHopperServo.writeMicroseconds(current_position);
+        break;
+      case '3':
+        current_position -= 5;
+        smartieHopperServo.writeMicroseconds(current_position);
+        break;
+      case '4':
+        current_position += 100;
+        smartieHopperServo.writeMicroseconds(current_position);
+        break;
+      case '5':
+        current_position += 50;
+        smartieHopperServo.writeMicroseconds(current_position);
+        break;
+      case '6':
+        current_position += 5;
+        smartieHopperServo.writeMicroseconds(current_position);
+        break;
+      case '7': 
+        smartieHopperServo.detach();
+        Serial.println(F("Calibration aborted"));
+        Serial.println();
+        break;
+      case '8':
+        // Save the calibrated position in the EEPROM
+        smartieHopperServo.detach();       
+        EEPROM.put(eeAddressSmartieHopperServoStop2, current_position);
+        Serial.println(F("Calibration successful"));
+        Serial.println();
+        break;
+    }
+  } while ((current_selection != '7') && (current_selection != '8'));
+
+  // Print a divider
+  printDivider();
+
+  // Return to the Smartie Hopper Servo calibration menu
+  printSmartieHopperServoCalibrationMenu();
 }
 
 // A function for viewing the number of sorted Smarties stored in the EEPROM
