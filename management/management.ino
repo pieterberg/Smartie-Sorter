@@ -7,13 +7,14 @@
 //
 // Includes the following features:
 //
-//    - Perform the servo calibration
+//    - Initialise the EEPROM
+//    - Calibrate the servo motors
 //    - Perform the colour sensor calibration
 //    - View the number of sorted Smarties and M&M's
-//    - Initialise the EEPROM
 //
 
 #include <EEPROM.h>
+#include <Servo.h>
 #include <math.h>
 
 // Add the EEPROM addresses for the operating modes
@@ -41,24 +42,28 @@ const byte eeAddressTotalNumberOfSortedMMsBrown   = 30;     // uint16_t (2 bytes
 const byte eeAddressTotalNumberOfSortedMMsUnknown = 32;     // uint16_t (2 bytes)
 
 // Add the EEPROM addresses for the Smartie Arm Servo stops
-const byte eeAddressSmartieArmServoStop1 = 34;      // uint8_t (1 byte)
-const byte eeAddressSmartieArmServoStop2 = 35;      // uint8_t (1 byte)
-const byte eeAddressSmartieArmServoStop3 = 36;      // uint8_t (1 byte)
+const byte eeAddressSmartieArmServoStop1 = 34;      // uint16_t (2 bytes)
+const byte eeAddressSmartieArmServoStop2 = 36;      // uint16_t (2 bytes)
+const byte eeAddressSmartieArmServoStop3 = 38;      // uint16_t (2 bytes)
 
 // Add the EEPROM addresses for the Smartie Hopper Servo stops
-const byte eeAddressSmartieHopperServoStop1 = 37;     // uint8_t (1 byte)
-const byte eeAddressSmartieHopperServoStop2 = 38;     // uint8_t (1 byte)
+const byte eeAddressSmartieHopperServoStop1 = 40;     // uint16_t (2 bytes)
+const byte eeAddressSmartieHopperServoStop2 = 42;     // uint16_t (2 bytes)
+
+// Define the servo motors
+Servo smartieArmServo;
+Servo smartieHopperServo;
 
 // Assign the pin numbers
-const int LEDTransistor = 2;
+const int LEDTransistorPin = 2;
+const int smartieArmServoPin = 9;
+const int smartieHopperServoPin = 10;
 
 void setup() {
 
-  // Setup the transistor pins
-  pinMode(LEDTransistor, OUTPUT);
-
   // Turn on the LED lights
-  digitalWrite(LEDTransistor, HIGH);
+  pinMode(LEDTransistorPin, OUTPUT);
+  digitalWrite(LEDTransistorPin, HIGH);
 
   // Begin a serial channel
   Serial.begin(9600);
@@ -245,7 +250,7 @@ void printServoCalibrationMenu() {
 // A function for printing the smartie arm servo calibration menu
 void printSmartieArmServoCalibrationMenu() {
 
-  // Create a variable for keeping track of the selected servo
+  // Create a variable for keeping track of the selected option
   char current_selection = '0';
 
   // Print the introduction
@@ -275,7 +280,7 @@ void printSmartieArmServoCalibrationMenu() {
   // Call the selected option
   switch (current_selection) {
     case '1':
-      
+      calibrateSmartieArmServoStop1();  
       break;
     case '2':
       
@@ -300,10 +305,83 @@ void printSmartieArmServoCalibrationMenu() {
   }
 }
 
+// A function for calibrating the 1st stop of the smartie arm servo
+void calibrateSmartieArmServoStop1() {
+
+  // Create a variable for keeping track of the selected option
+  char current_selection = '0';
+
+  // The Savöx SH 0255 MG micro servo has an operating range of 1000 µs to 2000 µs (90°)
+  // and a maximum range of 800 µs to 2200 µs (145°)
+  uint16_t current_position = 2000;  // [µs]
+
+  // Initialise the smartie arm servo to 2000 µs
+  smartieArmServo.attach(smartieArmServoPin);
+  smartieArmServo.writeMicroseconds(current_position);
+
+  // Print the introduction
+  Serial.println(F("Smartie Arm Servo stop 1 calibration"));
+  Serial.println();
+ 
+  // Print the list of calibration options
+  Serial.println(F("Please select an option..."));
+  Serial.println();
+  Serial.println(F("   1. 10 µs anti-clockwise")); 
+  Serial.println(F("   2.  5 µs anti-clockwise"));
+  Serial.println(F("   3. 10 µs clockwise")); 
+  Serial.println(F("   4.  5 µs clockwise"));
+  Serial.println(F("   5. Abort calibration"));
+  Serial.println(F("   6. Confirm and save"));
+  Serial.println();
+
+  do {
+    // Read the selected option
+    current_selection = Serial.read();
+
+    // Perform the selected action
+    switch (current_selection) {
+        case '1':
+          current_position -= 10;
+          smartieArmServo.writeMicroseconds(current_position);
+        break;
+      case '2':
+          current_position -= 5;
+          smartieArmServo.writeMicroseconds(current_position);
+        break;
+      case '3':
+          current_position += 10;
+          smartieArmServo.writeMicroseconds(current_position);
+        break;
+      case '4':
+          current_position += 5;
+          smartieArmServo.writeMicroseconds(current_position);
+        break;
+      case '5': 
+        smartieArmServo.detach();
+        Serial.println(F("Calibration aborted"));
+        Serial.println();
+        break;
+      case '6':
+        // Save the calibrated position in the EEPROM
+        smartieArmServo.detach();       
+        EEPROM.put(eeAddressSmartieArmServoStop1, current_position);
+        Serial.println(F("Calibration successful"));
+        Serial.println();
+        break;
+    }
+  } while ((current_selection != '5') && (current_selection != '6'));
+
+  // Print a divider
+  printDivider();
+
+  // Return to the smartie arm servo calibration menu
+  printSmartieArmServoCalibrationMenu();
+}
+
 // A function for printing the smartie hopper servo calibration menu
 void printSmartieHopperServoCalibrationMenu() {
 
-  // Create a variable for keeping track of the selected servo
+  // Create a variable for keeping track of the selected option
   char current_selection = '0';
 
   // Print the introduction
