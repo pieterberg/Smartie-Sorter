@@ -52,7 +52,7 @@ jobs:
          fqbn: arduino:renesas_uno:nanor4
          sketch-paths: ${{ matrix.paths }}
          libraries: |
-           # No libraries are required
-           -
+           - name: Servo
+             version: 1.3.0
          verbose: true
 
