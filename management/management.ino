@@ -254,7 +254,7 @@ void printSmartieArmServoCalibrationMenu() {
   char current_selection = '0';
 
   // Print the introduction
-  Serial.println(F("Smartie arm servo calibration menu"));
+  Serial.println(F("Smartie Arm Servo calibration menu"));
   Serial.println(F("Please select an option..."));
   Serial.println();
 
@@ -289,13 +289,13 @@ void printSmartieArmServoCalibrationMenu() {
       calibrateSmartieArmServoStop3();
       break;
     case '4':
-      
+      ViewSmartieArmServoStop1(); 
       break;
     case '5':
-
+      ViewSmartieArmServoStop2();
       break;  
     case '6':
-
+      ViewSmartieArmServoStop3();
       break;
     case '7': 
       printServoCalibrationMenu();
@@ -537,6 +537,111 @@ void calibrateSmartieArmServoStop3() {
   printDivider();
 
   // Return to the Smartie Arm Servo calibration menu
+  printSmartieArmServoCalibrationMenu();
+}
+
+// A function for viewing the calibrated 1st stop of the Smartie Arm Servo
+void ViewSmartieArmServoStop1() {
+
+  // Create a variable for keeping track of the selected option
+  char current_selection = '0';
+
+  // Print the introduction
+  Serial.println(F("Now viewing the calibrated 1st stop of the Smartie Arm Servo"));
+  Serial.println();
+
+  // View the calibrated 1st stop of the Smartie Arm Servo
+  uint16_t current_position;
+  EEPROM.get(eeAddressSmartieArmServoStop1, current_position);
+  smartieArmServo.attach(smartieArmServoPin);
+  smartieArmServo.writeMicroseconds(current_position);
+ 
+  // Print the list of options
+  Serial.println(F("Please select an option..."));
+  Serial.println();
+  Serial.println(F("   1. Return to the Smartie Arm Servo calibration menu")); 
+  Serial.println();
+
+  // Read the selected navigational option
+  do {
+    current_selection = Serial.read();
+  } while (current_selection != '1');
+
+  // Detach the Smartie Arm Servo
+  smartieArmServo.detach(); 
+
+  // Return to the Smartie Arm Servo calibration menu
+  printDivider();
+  printSmartieArmServoCalibrationMenu();
+}
+
+// A function for viewing the calibrated 2nd stop of the Smartie Arm Servo
+void ViewSmartieArmServoStop2() {
+
+  // Create a variable for keeping track of the selected option
+  char current_selection = '0';
+
+  // Print the introduction
+  Serial.println(F("Now viewing the calibrated 2nd stop of the Smartie Arm Servo"));
+  Serial.println();
+
+  // View the calibrated 2nd stop of the Smartie Arm Servo
+  uint16_t current_position;
+  EEPROM.get(eeAddressSmartieArmServoStop2, current_position);
+  smartieArmServo.attach(smartieArmServoPin);
+  smartieArmServo.writeMicroseconds(current_position);
+ 
+  // Print the list of options
+  Serial.println(F("Please select an option..."));
+  Serial.println();
+  Serial.println(F("   1. Return to the Smartie Arm Servo calibration menu")); 
+  Serial.println();
+
+  // Read the selected navigational option
+  do {
+    current_selection = Serial.read();
+  } while (current_selection != '1');
+
+  // Detach the Smartie Arm Servo
+  smartieArmServo.detach(); 
+
+  // Return to the Smartie Arm Servo calibration menu
+  printDivider();
+  printSmartieArmServoCalibrationMenu();
+}
+
+// A function for viewing the calibrated 3rd stop of the Smartie Arm Servo
+void ViewSmartieArmServoStop3() {
+
+  // Create a variable for keeping track of the selected option
+  char current_selection = '0';
+
+  // Print the introduction
+  Serial.println(F("Now viewing the calibrated 3rd stop of the Smartie Arm Servo"));
+  Serial.println();
+
+  // View the calibrated 3rd stop of the Smartie Arm Servo
+  uint16_t current_position;
+  EEPROM.get(eeAddressSmartieArmServoStop3, current_position);
+  smartieArmServo.attach(smartieArmServoPin);
+  smartieArmServo.writeMicroseconds(current_position);
+ 
+  // Print the list of options
+  Serial.println(F("Please select an option..."));
+  Serial.println();
+  Serial.println(F("   1. Return to the Smartie Arm Servo calibration menu")); 
+  Serial.println();
+
+  // Read the selected navigational option
+  do {
+    current_selection = Serial.read();
+  } while (current_selection != '1');
+
+  // Detach the Smartie Arm Servo
+  smartieArmServo.detach(); 
+
+  // Return to the Smartie Arm Servo calibration menu
+  printDivider();
   printSmartieArmServoCalibrationMenu();
 }
 
