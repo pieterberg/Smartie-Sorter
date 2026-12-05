@@ -11,5 +11,7 @@ profiles:
   Arduino_Nano_R4:
     platforms:
       - platform: arduino:renesas_uno (1.6.0)
+    libraries:
+      - Servo (1.3.0)
 
 
