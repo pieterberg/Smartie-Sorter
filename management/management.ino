@@ -247,7 +247,7 @@ void printServoCalibrationMenu() {
   }
 }
 
-// A function for printing the smartie arm servo calibration menu
+// A function for printing the Smartie Arm Servo calibration menu
 void printSmartieArmServoCalibrationMenu() {
 
   // Create a variable for keeping track of the selected option
@@ -258,7 +258,7 @@ void printSmartieArmServoCalibrationMenu() {
   Serial.println(F("Please select an option..."));
   Serial.println();
 
-  // Print the list of smartie arm servo calibration options
+  // Print the list of Smartie Arm Servo calibration options
   Serial.println(F("   1. Calibrate servo stop 1")); 
   Serial.println(F("   2. Calibrate servo stop 2"));
   Serial.println(F("   3. Calibrate servo stop 3"));
@@ -283,7 +283,7 @@ void printSmartieArmServoCalibrationMenu() {
       calibrateSmartieArmServoStop1();  
       break;
     case '2':
-      
+      calibrateSmartieArmServoStop2();
       break;
     case '3':
 
@@ -305,7 +305,7 @@ void printSmartieArmServoCalibrationMenu() {
   }
 }
 
-// A function for calibrating the 1st stop of the smartie arm servo
+// A function for calibrating the 1st stop of the Smartie Arm Servo
 void calibrateSmartieArmServoStop1() {
 
   // Create a variable for keeping track of the selected option
@@ -315,7 +315,7 @@ void calibrateSmartieArmServoStop1() {
   // and a maximum range of 800 µs to 2200 µs (145°)
   uint16_t current_position = 2000;  // [µs]
 
-  // Initialise the smartie arm servo to 2000 µs
+  // Initialise the Smartie Arm Servo to 2000 µs
   smartieArmServo.attach(smartieArmServoPin);
   smartieArmServo.writeMicroseconds(current_position);
 
@@ -340,21 +340,21 @@ void calibrateSmartieArmServoStop1() {
 
     // Perform the selected action
     switch (current_selection) {
-        case '1':
-          current_position -= 10;
-          smartieArmServo.writeMicroseconds(current_position);
+      case '1':
+        current_position -= 10;
+        smartieArmServo.writeMicroseconds(current_position);
         break;
       case '2':
-          current_position -= 5;
-          smartieArmServo.writeMicroseconds(current_position);
+        current_position -= 5;
+        smartieArmServo.writeMicroseconds(current_position);
         break;
       case '3':
-          current_position += 10;
-          smartieArmServo.writeMicroseconds(current_position);
+        current_position += 10;
+        smartieArmServo.writeMicroseconds(current_position);
         break;
       case '4':
-          current_position += 5;
-          smartieArmServo.writeMicroseconds(current_position);
+        current_position += 5;
+        smartieArmServo.writeMicroseconds(current_position);
         break;
       case '5': 
         smartieArmServo.detach();
@@ -374,11 +374,92 @@ void calibrateSmartieArmServoStop1() {
   // Print a divider
   printDivider();
 
-  // Return to the smartie arm servo calibration menu
+  // Return to the Smartie Arm Servo calibration menu
   printSmartieArmServoCalibrationMenu();
 }
 
-// A function for printing the smartie hopper servo calibration menu
+// A function for calibrating the 2nd stop of the Smartie Arm Servo
+void calibrateSmartieArmServoStop2() {
+
+  // Create a variable for keeping track of the selected option
+  char current_selection = '0';
+
+  // Initialise the Smartie Arm Servo to the 1st stop
+  uint16_t current_position;
+  EEPROM.get(eeAddressSmartieArmServoStop1, current_position);
+  smartieArmServo.attach(smartieArmServoPin);
+  smartieArmServo.writeMicroseconds(current_position);
+
+  // Print the introduction
+  Serial.println(F("Smartie Arm Servo stop 2 calibration"));
+  Serial.println();
+ 
+  // Print the list of calibration options
+  Serial.println(F("Please select an option..."));
+  Serial.println();
+  Serial.println(F("   1. 100 µs anti-clockwise")); 
+  Serial.println(F("   2.  50 µs anti-clockwise"));
+  Serial.println(F("   3.   5 µs anti-clockwise"));
+  Serial.println(F("   4. 100 µs clockwise")); 
+  Serial.println(F("   5.  50 µs clockwise"));
+  Serial.println(F("   6.   5 µs clockwise"));
+  Serial.println(F("   7. Abort calibration"));
+  Serial.println(F("   8. Confirm and save"));
+  Serial.println();
+
+  do {
+    // Read the selected option
+    current_selection = Serial.read();
+
+    // Perform the selected action
+    switch (current_selection) {
+      case '1':
+        current_position -= 100;
+        smartieArmServo.writeMicroseconds(current_position);
+        break;
+      case '2':
+        current_position -= 50;
+        smartieArmServo.writeMicroseconds(current_position);
+        break;
+      case '3':
+        current_position -= 5;
+        smartieArmServo.writeMicroseconds(current_position);
+        break;
+      case '4':
+        current_position += 100;
+        smartieArmServo.writeMicroseconds(current_position);
+        break;
+      case '5':
+        current_position += 50;
+        smartieArmServo.writeMicroseconds(current_position);
+        break;
+      case '6':
+        current_position += 5;
+        smartieArmServo.writeMicroseconds(current_position);
+        break;
+      case '7': 
+        smartieArmServo.detach();
+        Serial.println(F("Calibration aborted"));
+        Serial.println();
+        break;
+      case '8':
+        // Save the calibrated position in the EEPROM
+        smartieArmServo.detach();       
+        EEPROM.put(eeAddressSmartieArmServoStop2, current_position);
+        Serial.println(F("Calibration successful"));
+        Serial.println();
+        break;
+    }
+  } while ((current_selection != '7') && (current_selection != '8'));
+
+  // Print a divider
+  printDivider();
+
+  // Return to the Smartie Arm Servo calibration menu
+  printSmartieArmServoCalibrationMenu();
+}
+
+// A function for printing the Smartie Hopper Servo calibration menu
 void printSmartieHopperServoCalibrationMenu() {
 
   // Create a variable for keeping track of the selected option
@@ -389,7 +470,7 @@ void printSmartieHopperServoCalibrationMenu() {
   Serial.println(F("Please select an option..."));
   Serial.println();
 
-  // Print the list of smartie hopper servo calibration options
+  // Print the list of Smartie Hopper Servo calibration options
   Serial.println(F("   1. Calibrate servo stop 1")); 
   Serial.println(F("   2. Calibrate servo stop 2"));
   Serial.println(F("   3. View servo stop 1")); 
