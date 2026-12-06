@@ -405,6 +405,7 @@ void calibrateSmartieArmServoStop1() {
         // Save the calibrated position in the EEPROM
         smartieArmServo.detach();       
         EEPROM.put(eeAddressSmartieArmServoStop1, current_position);
+        EEPROM.put(eeAddressSmartieArmServoStop1CalibrationState, CALIBRATED);
         Serial.println(F("Calibration successful"));
         Serial.println();
         break;
@@ -486,6 +487,7 @@ void calibrateSmartieArmServoStop2() {
         // Save the calibrated position in the EEPROM
         smartieArmServo.detach();       
         EEPROM.put(eeAddressSmartieArmServoStop2, current_position);
+        EEPROM.put(eeAddressSmartieArmServoStop2CalibrationState, CALIBRATED);
         Serial.println(F("Calibration successful"));
         Serial.println();
         break;
@@ -567,6 +569,7 @@ void calibrateSmartieArmServoStop3() {
         // Save the calibrated position in the EEPROM
         smartieArmServo.detach();       
         EEPROM.put(eeAddressSmartieArmServoStop3, current_position);
+        EEPROM.put(eeAddressSmartieArmServoStop3CalibrationState, CALIBRATED);
         Serial.println(F("Calibration successful"));
         Serial.println();
         break;
@@ -813,6 +816,7 @@ void calibrateSmartieHopperServoStop1() {
         // Save the calibrated position in the EEPROM
         smartieHopperServo.detach();       
         EEPROM.put(eeAddressSmartieHopperServoStop1, current_position);
+        EEPROM.put(eeAddressSmartieHopperServoStop1CalibrationState, CALIBRATED);
         Serial.println(F("Calibration successful"));
         Serial.println();
         break;
@@ -894,6 +898,7 @@ void calibrateSmartieHopperServoStop2() {
         // Save the calibrated position in the EEPROM
         smartieHopperServo.detach();       
         EEPROM.put(eeAddressSmartieHopperServoStop2, current_position);
+        EEPROM.put(eeAddressSmartieHopperServoStop2CalibrationState, CALIBRATED);
         Serial.println(F("Calibration successful"));
         Serial.println();
         break;
