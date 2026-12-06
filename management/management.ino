@@ -46,9 +46,24 @@ const byte eeAddressSmartieArmServoStop1 = 34;      // uint16_t (2 bytes)
 const byte eeAddressSmartieArmServoStop2 = 36;      // uint16_t (2 bytes)
 const byte eeAddressSmartieArmServoStop3 = 38;      // uint16_t (2 bytes)
 
+// Add the EEPROM addresses for the calibration states of the Smartie Arm Servo stops
+const byte eeAddressSmartieArmServoStop1CalibrationState = 39;      // uint8_t (1 bytes)
+const byte eeAddressSmartieArmServoStop2CalibrationState = 40;      // uint8_t (1 bytes)
+const byte eeAddressSmartieArmServoStop3CalibrationState = 41;      // uint8_t (1 bytes)
+
 // Add the EEPROM addresses for the Smartie Hopper Servo stops
-const byte eeAddressSmartieHopperServoStop1 = 40;     // uint16_t (2 bytes)
-const byte eeAddressSmartieHopperServoStop2 = 42;     // uint16_t (2 bytes)
+const byte eeAddressSmartieHopperServoStop1 = 42;     // uint16_t (2 bytes)
+const byte eeAddressSmartieHopperServoStop2 = 44;     // uint16_t (2 bytes)
+
+// Add the EEPROM addresses for the calibration states of the Smartie Hopper Servo stops
+const byte eeAddressSmartieHopperServoStop1CalibrationState = 45;     // uint8_t (1 bytes)
+const byte eeAddressSmartieHopperServoStop2CalibrationState = 46;     // uint8_t (1 bytes)
+
+// Define an enum for keeping track of the calibration states of the servo stops
+enum CALIBRATION_STATE: uint8_t {
+  OUT_OF_DATE = 0,
+  CALIBRATED  = 1
+};
 
 // Define the servo motors
 Servo smartieArmServo;
@@ -253,18 +268,43 @@ void printSmartieArmServoCalibrationMenu() {
   // Create a variable for keeping track of the selected option
   char current_selection = '0';
 
+  // Read in the calibration states of the three Smartie Arm Servo stops
+  CALIBRATION_STATE smartieArmServoStop1CalibrationState;
+  CALIBRATION_STATE smartieArmServoStop2CalibrationState;
+  CALIBRATION_STATE smartieArmServoStop3CalibrationState;
+  EEPROM.get(eeAddressSmartieArmServoStop1CalibrationState, smartieArmServoStop1CalibrationState);
+  EEPROM.get(eeAddressSmartieArmServoStop2CalibrationState, smartieArmServoStop2CalibrationState);
+  EEPROM.get(eeAddressSmartieArmServoStop3CalibrationState, smartieArmServoStop3CalibrationState);
+
+  // Append the calibration state of each stop to the menu options
+  String smartieArmServoStop1CalibrationStateMessage = "";
+  String smartieArmServoStop2CalibrationStateMessage = "";
+  String smartieArmServoStop3CalibrationStateMessage = "";
+
+  if (smartieArmServoStop1CalibrationState == OUT_OF_DATE) {
+    smartieArmServoStop1CalibrationStateMessage = " (out of date)";
+  }
+
+  if (smartieArmServoStop2CalibrationState == OUT_OF_DATE) {
+    smartieArmServoStop2CalibrationStateMessage = " (out of date)";
+  }
+
+  if (smartieArmServoStop3CalibrationState == OUT_OF_DATE) {
+    smartieArmServoStop3CalibrationStateMessage = " (out of date)";
+  } 
+
   // Print the introduction
   Serial.println(F("Smartie Arm Servo calibration menu"));
   Serial.println(F("Please select an option..."));
   Serial.println();
 
   // Print the list of Smartie Arm Servo calibration options
-  Serial.println(F("   1. Calibrate servo stop 1")); 
-  Serial.println(F("   2. Calibrate servo stop 2"));
-  Serial.println(F("   3. Calibrate servo stop 3"));
-  Serial.println(F("   4. View servo stop 1")); 
-  Serial.println(F("   5. View servo stop 2"));
-  Serial.println(F("   6. View servo stop 3"));
+  Serial.println("   1. Calibrate servo stop 1" + smartieArmServoStop1CalibrationStateMessage); 
+  Serial.println("   2. Calibrate servo stop 2" + smartieArmServoStop2CalibrationStateMessage);
+  Serial.println("   3. Calibrate servo stop 3" + smartieArmServoStop3CalibrationStateMessage);
+  Serial.println("   4. View servo stop 1" + smartieArmServoStop1CalibrationStateMessage); 
+  Serial.println("   5. View servo stop 2" + smartieArmServoStop2CalibrationStateMessage);
+  Serial.println("   6. View servo stop 3" + smartieArmServoStop3CalibrationStateMessage);
   Serial.println(F("   7. Return to the servo calibration menu"));
   Serial.println(F("   8. Return to the main menu"));
   Serial.println();
@@ -651,16 +691,34 @@ void printSmartieHopperServoCalibrationMenu() {
   // Create a variable for keeping track of the selected option
   char current_selection = '0';
 
+  // Read in the calibration states of the two Smartie Hopper Servo stops
+  CALIBRATION_STATE smartieHopperServoStop1CalibrationState;
+  CALIBRATION_STATE smartieHopperServoStop2CalibrationState;
+  EEPROM.get(eeAddressSmartieHopperServoStop1CalibrationState, smartieHopperServoStop1CalibrationState);
+  EEPROM.get(eeAddressSmartieHopperServoStop2CalibrationState, smartieHopperServoStop2CalibrationState);
+
+  // Append the calibration state of each stop to the menu options
+  String smartieHopperServoStop1CalibrationStateMessage = "";
+  String smartieHopperServoStop2CalibrationStateMessage = "";
+
+  if (smartieHopperServoStop1CalibrationState == OUT_OF_DATE) {
+    smartieHopperServoStop1CalibrationStateMessage = " (out of date)";
+  }
+
+  if (smartieHopperServoStop2CalibrationState == OUT_OF_DATE) {
+    smartieHopperServoStop2CalibrationStateMessage = " (out of date)";
+  }
+
   // Print the introduction
   Serial.println(F("Smartie hopper servo calibration menu"));
   Serial.println(F("Please select an option..."));
   Serial.println();
 
   // Print the list of Smartie Hopper Servo calibration options
-  Serial.println(F("   1. Calibrate servo stop 1")); 
-  Serial.println(F("   2. Calibrate servo stop 2"));
-  Serial.println(F("   3. View servo stop 1")); 
-  Serial.println(F("   4. View servo stop 2"));
+  Serial.println("   1. Calibrate servo stop 1" + smartieHopperServoStop1CalibrationStateMessage); 
+  Serial.println("   2. Calibrate servo stop 2" + smartieHopperServoStop2CalibrationStateMessage);
+  Serial.println("   3. View servo stop 1" + smartieHopperServoStop1CalibrationStateMessage); 
+  Serial.println("   4. View servo stop 2" + smartieHopperServoStop2CalibrationStateMessage);
   Serial.println(F("   5. Return to the servo calibration menu"));
   Serial.println(F("   6. Return to the main menu"));
   Serial.println();
