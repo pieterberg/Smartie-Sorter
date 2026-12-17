@@ -47,17 +47,17 @@ const byte eeAddressSmartieArmServoStop2 = 36;      // uint16_t (2 bytes)
 const byte eeAddressSmartieArmServoStop3 = 38;      // uint16_t (2 bytes)
 
 // Add the EEPROM addresses for the calibration states of the Smartie Arm Servo stops
-const byte eeAddressSmartieArmServoStop1CalibrationState = 39;      // uint8_t (1 bytes)
-const byte eeAddressSmartieArmServoStop2CalibrationState = 40;      // uint8_t (1 bytes)
-const byte eeAddressSmartieArmServoStop3CalibrationState = 41;      // uint8_t (1 bytes)
+const byte eeAddressSmartieArmServoStop1CalibrationState = 40;      // uint8_t (1 bytes)
+const byte eeAddressSmartieArmServoStop2CalibrationState = 41;      // uint8_t (1 bytes)
+const byte eeAddressSmartieArmServoStop3CalibrationState = 42;      // uint8_t (1 bytes)
 
 // Add the EEPROM addresses for the Smartie Hopper Servo stops
-const byte eeAddressSmartieHopperServoStop1 = 42;     // uint16_t (2 bytes)
-const byte eeAddressSmartieHopperServoStop2 = 44;     // uint16_t (2 bytes)
+const byte eeAddressSmartieHopperServoStop1 = 43;     // uint16_t (2 bytes)
+const byte eeAddressSmartieHopperServoStop2 = 45;     // uint16_t (2 bytes)
 
 // Add the EEPROM addresses for the calibration states of the Smartie Hopper Servo stops
-const byte eeAddressSmartieHopperServoStop1CalibrationState = 45;     // uint8_t (1 bytes)
-const byte eeAddressSmartieHopperServoStop2CalibrationState = 46;     // uint8_t (1 bytes)
+const byte eeAddressSmartieHopperServoStop1CalibrationState = 47;     // uint8_t (1 bytes)
+const byte eeAddressSmartieHopperServoStop2CalibrationState = 48;     // uint8_t (1 bytes)
 
 // Define an enum for keeping track of the calibration states of the servo stops
 enum CALIBRATION_STATE: uint8_t {
@@ -320,7 +320,7 @@ void printSmartieArmServoCalibrationMenu() {
   // Call the selected option
   switch (current_selection) {
     case '1':
-      calibrateSmartieArmServoStop1();  
+      resetSmartieArmServoCalibrationStates();  
       break;
     case '2':
       calibrateSmartieArmServoStop2();
@@ -329,7 +329,7 @@ void printSmartieArmServoCalibrationMenu() {
       calibrateSmartieArmServoStop3();
       break;
     case '4':
-      ViewSmartieArmServoStop1(); 
+      canViewSmartieArmServoStop1();
       break;
     case '5':
       ViewSmartieArmServoStop2();
@@ -341,6 +341,66 @@ void printSmartieArmServoCalibrationMenu() {
       printServoCalibrationMenu();
       break;
     case '8':
+      break;
+  }
+}
+
+// A function that resets the calibrations states after the Smartie Arm is removed from the Smartie Arm servo
+void resetSmartieArmServoCalibrationStates() {
+
+  // Create a variable for keeping track of the selected option
+  char current_selection = '0';
+
+  // Print the explanation
+  Serial.println(F("Please remove the Smartie Arm from the Smartie Arm Servo"));
+  Serial.println(F("This will reset all of the calibration states of the three Smartie Arm Servo stops")); 
+  Serial.println();
+
+  // Print the list of options
+  Serial.println(F("Please select an option..."));
+  Serial.println();
+  Serial.println(F("   1. Abort"));
+  Serial.println(F("   2. Confirm and continue"));
+  Serial.println();
+
+  // Read the user input
+  do {
+    current_selection = Serial.read();
+  } while ((current_selection != '1') && (current_selection != '2'));
+
+  // Call the selected option
+  switch (current_selection) {
+    case '1':
+      // Print the confirmation message
+      Serial.println(F("Calibration aborted"));
+      Serial.println();
+      // Print the list of options
+      Serial.println(F("Please select an option..."));
+      Serial.println();
+      Serial.println(F("   1. Return to the Smartie Arm Servo calibration menu")); 
+      Serial.println();
+
+      // Read the selected navigational option
+      do {
+        current_selection = Serial.read();
+      } while (current_selection != '1');
+
+      // Return to the Smartie Arm Servo calibration menu
+      printDivider();
+      printSmartieArmServoCalibrationMenu();
+      break;
+    case '2':
+      // Reset the calibration states of the three Smartie Arm Servo stops
+      EEPROM.put(eeAddressSmartieArmServoStop1CalibrationState, OUT_OF_DATE);
+      EEPROM.put(eeAddressSmartieArmServoStop2CalibrationState, OUT_OF_DATE);
+      EEPROM.put(eeAddressSmartieArmServoStop3CalibrationState, OUT_OF_DATE);
+
+      // Print a confirmation message
+      Serial.println(F("The calibration states of the three Smartie Arm Servo stops have been reset"));
+      Serial.println();
+
+      // Start that calibration procedure
+      calibrateSmartieArmServoStop1();
       break;
   }
 }
@@ -581,6 +641,41 @@ void calibrateSmartieArmServoStop3() {
 
   // Return to the Smartie Arm Servo calibration menu
   printSmartieArmServoCalibrationMenu();
+}
+
+// A function for checking whether the 1st stop of the Smartie Arm Servo has been calibrated before viewing the stop
+void canViewSmartieArmServoStop1() {
+
+  // Create a variable for keeping track of the selected option
+  char current_selection = '0';
+
+  // Read in the calibration state of the 1st Smartie Arm Servo stop
+  CALIBRATION_STATE smartieArmServoStop1CalibrationState;
+  EEPROM.get(eeAddressSmartieArmServoStop1CalibrationState, smartieArmServoStop1CalibrationState);
+
+  if (smartieArmServoStop1CalibrationState == CALIBRATED) {
+    ViewSmartieArmServoStop1(); 
+  } 
+  else if (smartieArmServoStop1CalibrationState == OUT_OF_DATE) {
+    Serial.println(F("The calibration of the 1st stop of the Smartie Arm Servo stop is out of date"));
+    Serial.println(F("Please calibrate the stop before viewing"));
+    Serial.println();  
+
+    // Print the list of options
+    Serial.println(F("Please select an option..."));
+    Serial.println();
+    Serial.println(F("   1. Return to the Smartie Arm Servo calibration menu")); 
+    Serial.println();
+
+    // Read the selected navigational option
+    do {
+      current_selection = Serial.read();
+    } while (current_selection != '1');
+
+    // Return to the Smartie Arm Servo calibration menu
+    printDivider();
+    printSmartieArmServoCalibrationMenu();
+  }
 }
 
 // A function for viewing the calibrated 1st stop of the Smartie Arm Servo

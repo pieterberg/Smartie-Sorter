@@ -43,11 +43,11 @@ Table 1: EEPROM addresses
 |      `34`      | Smartie Arm Servo stop 1                      | `uint16_t` |       2      |
 |      `36`      | Smartie Arm Servo stop 2                      | `uint16_t` |       2      |
 |      `38`      | Smartie Arm Servo stop 3                      | `uint16_t` |       2      |
-|      `39`      | Smartie Arm Servo stop 1 calibration state    | `uint8_t`  |       1      |
-|      `40`      | Smartie Arm Servo stop 2 calibration state    | `uint8_t`  |       1      |
-|      `41`      | Smartie Arm Servo stop 3 calibration state    | `uint8_t`  |       1      |
-|      `42`      | Smartie Hopper Servo stop 1                   | `uint16_t` |       2      |
-|      `44`      | Smartie Hopper Servo stop 2                   | `uint16_t` |       2      |
-|      `45`      | Smartie Hopper Servo stop 1 calibration state | `uint8_t`  |       1      |
-|      `46`      | Smartie Hopper Servo stop 2 calibration state | `uint8_t`  |       1      |
+|      `40`      | Smartie Arm Servo stop 1 calibration state    | `uint8_t`  |       1      |
+|      `41`      | Smartie Arm Servo stop 2 calibration state    | `uint8_t`  |       1      |
+|      `42`      | Smartie Arm Servo stop 3 calibration state    | `uint8_t`  |       1      |
+|      `43`      | Smartie Hopper Servo stop 1                   | `uint16_t` |       2      |
+|      `45`      | Smartie Hopper Servo stop 2                   | `uint16_t` |       2      |
+|      `47`      | Smartie Hopper Servo stop 1 calibration state | `uint8_t`  |       1      |
+|      `48`      | Smartie Hopper Servo stop 2 calibration state | `uint8_t`  |       1      |
 
