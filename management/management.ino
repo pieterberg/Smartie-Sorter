@@ -332,10 +332,10 @@ void printSmartieArmServoCalibrationMenu() {
       canViewSmartieArmServoStop1();
       break;
     case '5':
-      ViewSmartieArmServoStop2();
+      canViewSmartieArmServoStop2();
       break;  
     case '6':
-      ViewSmartieArmServoStop3();
+      canViewSmartieArmServoStop3();
       break;
     case '7': 
       printServoCalibrationMenu();
@@ -643,7 +643,7 @@ void calibrateSmartieArmServoStop3() {
   printSmartieArmServoCalibrationMenu();
 }
 
-// A function for checking whether the 1st stop of the Smartie Arm Servo has been calibrated before viewing the stop
+// A function that checks whether the 1st stop of the Smartie Arm Servo has been calibrated before viewing the stop
 void canViewSmartieArmServoStop1() {
 
   // Create a variable for keeping track of the selected option
@@ -658,6 +658,76 @@ void canViewSmartieArmServoStop1() {
   } 
   else if (smartieArmServoStop1CalibrationState == OUT_OF_DATE) {
     Serial.println(F("The calibration of the 1st stop of the Smartie Arm Servo stop is out of date"));
+    Serial.println(F("Please calibrate the stop before viewing"));
+    Serial.println();  
+
+    // Print the list of options
+    Serial.println(F("Please select an option..."));
+    Serial.println();
+    Serial.println(F("   1. Return to the Smartie Arm Servo calibration menu")); 
+    Serial.println();
+
+    // Read the selected navigational option
+    do {
+      current_selection = Serial.read();
+    } while (current_selection != '1');
+
+    // Return to the Smartie Arm Servo calibration menu
+    printDivider();
+    printSmartieArmServoCalibrationMenu();
+  }
+}
+
+// A function that checks whether the 2nd stop of the Smartie Arm Servo has been calibrated before viewing the stop
+void canViewSmartieArmServoStop2() {
+
+  // Create a variable for keeping track of the selected option
+  char current_selection = '0';
+
+  // Read in the calibration state of the 2nd Smartie Arm Servo stop
+  CALIBRATION_STATE smartieArmServoStop2CalibrationState;
+  EEPROM.get(eeAddressSmartieArmServoStop2CalibrationState, smartieArmServoStop2CalibrationState);
+
+  if (smartieArmServoStop2CalibrationState == CALIBRATED) {
+    ViewSmartieArmServoStop2(); 
+  } 
+  else if (smartieArmServoStop2CalibrationState == OUT_OF_DATE) {
+    Serial.println(F("The calibration of the 2nd stop of the Smartie Arm Servo stop is out of date"));
+    Serial.println(F("Please calibrate the stop before viewing"));
+    Serial.println();  
+
+    // Print the list of options
+    Serial.println(F("Please select an option..."));
+    Serial.println();
+    Serial.println(F("   1. Return to the Smartie Arm Servo calibration menu")); 
+    Serial.println();
+
+    // Read the selected navigational option
+    do {
+      current_selection = Serial.read();
+    } while (current_selection != '1');
+
+    // Return to the Smartie Arm Servo calibration menu
+    printDivider();
+    printSmartieArmServoCalibrationMenu();
+  }
+}
+
+// A function that checks whether the 3rd stop of the Smartie Arm Servo has been calibrated before viewing the stop
+void canViewSmartieArmServoStop3() {
+
+  // Create a variable for keeping track of the selected option
+  char current_selection = '0';
+
+  // Read in the calibration state of the 3rd Smartie Arm Servo stop
+  CALIBRATION_STATE smartieArmServoStop3CalibrationState;
+  EEPROM.get(eeAddressSmartieArmServoStop3CalibrationState, smartieArmServoStop3CalibrationState);
+
+  if (smartieArmServoStop3CalibrationState == CALIBRATED) {
+    ViewSmartieArmServoStop3(); 
+  } 
+  else if (smartieArmServoStop3CalibrationState == OUT_OF_DATE) {
+    Serial.println(F("The calibration of the 3rd stop of the Smartie Arm Servo stop is out of date"));
     Serial.println(F("Please calibrate the stop before viewing"));
     Serial.println();  
 
