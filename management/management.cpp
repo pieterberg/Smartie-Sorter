@@ -1,5 +1,5 @@
 // Project name: Smartie Sorter 3000
-// Sketch name:  management.cpp
+// File name:    management.cpp
 // File type:    C++ source file
 // Created by:   Pieter van den Berg
 // Created on:   14 July 2025
@@ -15,18 +15,17 @@
 //
 // These functions can be accessed through a 9600 Baud serial channel
 
-#include <management.h>
+#include "management.h"
 
 // Include the Arduino libraries
 #include <Arduino.h>
 #include <EEPROM.h>
 #include <Servo.h>
-#include <math.h>
 
 // Include the common configuration files
-#include <EEPROM_addresses.h>
-#include <pins.h>
-#include <timing.h>
+#include "EEPROM_addresses.h"
+#include "pins.h"
+#include "timing.h"
 
 // Define an enum for keeping track of the calibration states of the servo stops
 enum CALIBRATION_STATE: uint8_t {
@@ -1502,3 +1501,4 @@ void printDivider() {
   Serial.println();
   Serial.println();
 }
+
