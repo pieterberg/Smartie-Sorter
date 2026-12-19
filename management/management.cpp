@@ -1,24 +1,32 @@
 // Project name: Smartie Sorter 3000
-// Sketch name:  management.ino
+// Sketch name:  management.cpp
+// File type:    C++ source file
 // Created by:   Pieter van den Berg
 // Created on:   14 July 2025
 //
-// An Arduino Sketch for managing the Smartie Sorter 3000
+// A PlatformIO application for managing the Smartie Sorter 3000
 //
-// Includes the following features:
+// Includes the following functions:
 //
 //    - Initialise the EEPROM
 //    - Calibrate the servo motors
 //    - Perform the colour sensor calibration
 //    - View the number of sorted Smarties and M&M's
 //
+// These functions can be accessed through a 9600 Baud serial channel
 
+#include <management.h>
+
+// Include the Arduino libraries
 #include <Arduino.h>
 #include <EEPROM.h>
 #include <Servo.h>
 #include <math.h>
 
+// Include the common configuration files
 #include <EEPROM_addresses.h>
+#include <pins.h>
+#include <timing.h>
 
 // Define an enum for keeping track of the calibration states of the servo stops
 enum CALIBRATION_STATE: uint8_t {
