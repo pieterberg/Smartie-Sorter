@@ -1,10 +1,13 @@
 # Project name: Smartie Sorter 3000
-# File type:    Git ignore
+# File name:    .gitignore
+# File type:    Git configuration file
 # Created by:   Pieter van den Berg
 # Created on:   5 July 2026
 
-## Ignore the compiled Arduino binaries
-smartie_sorter/build
-management/build
+# Ignore the VS Code folder
+.vscode/
+
+# Ignore the PlatformIO folder
+.pio/
 
 
