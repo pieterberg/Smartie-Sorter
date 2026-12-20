@@ -622,7 +622,7 @@ void canViewSmartieArmServoStop1() {
   EEPROM.get(eeAddressSmartieArmServoStop1CalibrationState, smartieArmServoStop1CalibrationState);
 
   if (smartieArmServoStop1CalibrationState == CALIBRATED) {
-    ViewSmartieArmServoStop1(); 
+    viewSmartieArmServoStop1(); 
   } 
   else if (smartieArmServoStop1CalibrationState == OUT_OF_DATE) {
     Serial.println(F("The calibration of the 1st stop of the Smartie Arm Servo stop is out of date"));
@@ -657,7 +657,7 @@ void canViewSmartieArmServoStop2() {
   EEPROM.get(eeAddressSmartieArmServoStop2CalibrationState, smartieArmServoStop2CalibrationState);
 
   if (smartieArmServoStop2CalibrationState == CALIBRATED) {
-    ViewSmartieArmServoStop2(); 
+    viewSmartieArmServoStop2(); 
   } 
   else if (smartieArmServoStop2CalibrationState == OUT_OF_DATE) {
     Serial.println(F("The calibration of the 2nd stop of the Smartie Arm Servo stop is out of date"));
@@ -692,7 +692,7 @@ void canViewSmartieArmServoStop3() {
   EEPROM.get(eeAddressSmartieArmServoStop3CalibrationState, smartieArmServoStop3CalibrationState);
 
   if (smartieArmServoStop3CalibrationState == CALIBRATED) {
-    ViewSmartieArmServoStop3(); 
+    viewSmartieArmServoStop3(); 
   } 
   else if (smartieArmServoStop3CalibrationState == OUT_OF_DATE) {
     Serial.println(F("The calibration of the 3rd stop of the Smartie Arm Servo stop is out of date"));
@@ -717,7 +717,7 @@ void canViewSmartieArmServoStop3() {
 }
 
 // A function for viewing the calibrated 1st stop of the Smartie Arm Servo
-void ViewSmartieArmServoStop1() {
+void viewSmartieArmServoStop1() {
 
   // Create a variable for keeping track of the selected option
   char current_selection = '0';
@@ -752,7 +752,7 @@ void ViewSmartieArmServoStop1() {
 }
 
 // A function for viewing the calibrated 2nd stop of the Smartie Arm Servo
-void ViewSmartieArmServoStop2() {
+void viewSmartieArmServoStop2() {
 
   // Create a variable for keeping track of the selected option
   char current_selection = '0';
@@ -787,7 +787,7 @@ void ViewSmartieArmServoStop2() {
 }
 
 // A function for viewing the calibrated 3rd stop of the Smartie Arm Servo
-void ViewSmartieArmServoStop3() {
+void viewSmartieArmServoStop3() {
 
   // Create a variable for keeping track of the selected option
   char current_selection = '0';
@@ -876,10 +876,10 @@ void printSmartieHopperServoCalibrationMenu() {
       calibrateSmartieHopperServoStop2();
       break;
     case '3':
-      ViewSmartieHopperServoStop1();
+      viewSmartieHopperServoStop1();
       break;
     case '4':
-      ViewSmartieHopperServoStop2();
+      viewSmartieHopperServoStop2();
       break;
     case '5': 
       printServoCalibrationMenu();
@@ -1046,7 +1046,7 @@ void calibrateSmartieHopperServoStop2() {
 }
 
 // A function for viewing the calibrated 1st stop of the Smartie Hopper Servo
-void ViewSmartieHopperServoStop1() {
+void viewSmartieHopperServoStop1() {
 
   // Create a variable for keeping track of the selected option
   char current_selection = '0';
@@ -1081,7 +1081,7 @@ void ViewSmartieHopperServoStop1() {
 }
 
 // A function for viewing the calibrated 2nd stop of the Smartie Hopper Servo
-void ViewSmartieHopperServoStop2() {
+void viewSmartieHopperServoStop2() {
 
   // Create a variable for keeping track of the selected option
   char current_selection = '0';
