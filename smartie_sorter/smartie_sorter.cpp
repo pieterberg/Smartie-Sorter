@@ -5,7 +5,17 @@
 
 // Arduino Smartie Sorter Project
 
+#include "smartie_sorter.h"
+
+// Include the Arduino libraries
 #include <Arduino.h>
+
+// Include the common configuration files
+#include "EEPROM_addresses.h"
+#include "pins.h"
+#include "timing.h"
+
+// Include the TCS3200 colour sensor library
 #include "calibrated_values.h"
 #include "TCS3200_colour_sensor.h"
 
@@ -21,21 +31,6 @@
   const int colourSensorOut = 2;
 
 // ----------------------------------------------------------------- //
-
-// Smartie Colours
-enum Smartie
-{
-  RED,
-  ORANGE,
-  YELLOW,
-  GREEN,
-  BLUE,
-  MAUVE,
-  PINK,
-  BROWN,
-  NO_SMARTIE,
-  UNKNOWN_SMARTIE
-};
 
 // Arrays of calibration options
 String sensorCalibrationOptions[2] = {"White", "Black"};
