@@ -1,0 +1,71 @@
+# Project name: Smartie Sorter 3000
+# File name:    smartie_sorter.yaml
+# File type:    GitHub Actions workflow
+# Created by:   Pieter van den Berg
+# Created on:   22 December 2026
+#
+# A GitHub Actions workflow that uses the PlatformIO CLI to:
+#
+#    1. Lint the smartie_sorter.cpp application
+#    2. Build the smartie_sorter.cpp application
+#
+
+name: Smartie Sorter
+
+on: 
+  push:
+    paths:
+      - '.github/workflows/smartie_sorter.yaml'
+      - 'smartie_sorter/**'
+      - 'configuration/**'
+      - 'TCS3200_colour_sensor/**'
+  pull_request:
+    paths:
+      - '.github/workflows/smartie_sorter.yaml'
+      - 'smartie_sorter/**'
+      - 'configuration/**'
+      - 'TCS3200_colour_sensor/**'
+  workflow_dispatch:
+
+jobs:
+  lint:
+    name: Lint the smartie_sorter.cpp application
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout the Smartie Sorter repository
+        uses: actions/checkout@v7
+      
+      - name: Install Python 3.15
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.15"
+      
+      - name: Install PlatformIO
+        run: python -m pip install platformio
+      
+      - name: Lint the smartie_sorter.cpp application
+        run: >
+             pio check -e smartie_sorter
+             --fail-on-defect=medium
+             --fail-on-defect=high
+  
+  compile:
+    name: Build the smartie_sorter.cpp application
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout the Smartie Sorter repository
+        uses: actions/checkout@v7
+      
+      - name: Install Python 3.15
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.15"
+      
+      - name: Install PlatformIO
+        run: python -m pip install platformio
+      
+      - name: Build the smartie_sorter.cpp application
+        run: pio run -e smartie_sorter
+

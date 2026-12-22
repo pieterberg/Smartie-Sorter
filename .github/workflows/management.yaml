@@ -1,0 +1,71 @@
+# Project name: Smartie Sorter 3000
+# File name:    management.yaml
+# File type:    GitHub Actions workflow
+# Created by:   Pieter van den Berg
+# Created on:   22 December 2026
+#
+# A GitHub Actions workflow that uses the PlatformIO CLI to:
+#
+#    1. Lint the management.cpp application
+#    2. Build the management.cpp application
+#
+
+name: Management
+
+on: 
+  push:
+    paths:
+      - '.github/workflows/management.yaml'
+      - 'management/**'
+      - 'configuration/**'
+      - 'TCS3200_colour_sensor/**'
+  pull_request:
+    paths:
+      - '.github/workflows/management.yaml'
+      - 'management/**'
+      - 'configuration/**'
+      - 'TCS3200_colour_sensor/**'
+  workflow_dispatch:
+
+jobs:
+  lint:
+    name: Lint the management.cpp application
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout the Smartie Sorter repository
+        uses: actions/checkout@v7
+      
+      - name: Install Python 3.15
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.15"
+      
+      - name: Install PlatformIO
+        run: python -m pip install platformio
+      
+      - name: Lint the management.cpp application
+        run: >
+             pio check -e management
+             --fail-on-defect=medium
+             --fail-on-defect=high
+  
+  compile:
+    name: Build the management.cpp application
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout the Smartie Sorter repository
+        uses: actions/checkout@v7
+      
+      - name: Install Python 3.15
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.15"
+      
+      - name: Install PlatformIO
+        run: python -m pip install platformio
+      
+      - name: Build the management.cpp application
+        run: pio run -e management
+
