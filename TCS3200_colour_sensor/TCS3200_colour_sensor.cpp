@@ -16,6 +16,14 @@ TCS3200_colour_sensor::TCS3200_colour_sensor(int S0, int S1, int S2, int S3, int
     _colourSensorLED = LED;
     _colourSensorOut = OUT;   
 
+    // Initialised the default values for the white and black frequencies
+    _redWhiteFrequency = 0;
+    _greenWhiteFrequency = 0;
+    _blueWhiteFrequency = 0;
+    _redBlackFrequency = 0;
+    _greenBlackFrequency = 0;
+    _blueBlackFrequency = 0;
+
     // Set up Colour Sensor's pins
     pinMode(_colourSensorS0, OUTPUT);
     pinMode(_colourSensorS1, OUTPUT);
