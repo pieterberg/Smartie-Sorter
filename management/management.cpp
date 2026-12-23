@@ -37,11 +37,6 @@ enum CALIBRATION_STATE: uint8_t {
 Servo smartieArmServo;
 Servo smartieHopperServo;
 
-// Assign the pin numbers
-const int LEDTransistorPin = 2;
-const int smartieArmServoPin = 9;
-const int smartieHopperServoPin = 10;
-
 void setup() {
 
   // Turn on the LED lights

@@ -5,7 +5,15 @@
 
 // Code to control the Smartie Sorter 3000's mini arcade game enclosure
 
+// Include the Arduino libraries
+#include <Arduino.h>
 #include <EEPROM.h>
+#include <Servo.h>
+
+// Include the common configuration files
+#include "EEPROM_addresses.h"
+#include "pins.h"
+#include "timing.h"
 
 // Add the EEPROM addresses for the operating modes
 const byte eeAddressChocolateMode = 0;      // enum (1 byte)
@@ -38,12 +46,6 @@ bool isCombinationsMode = false;
 // Create a numeric counter for keeping track of the button presses during combinations mode
 int combinationsScore = 0;
 
-// Assign the pin numbers
-const int LEDTransistor = 2;
-const int button1       = 3;  // The blue arcade game button
-const int button2       = 4;  // The left white arcade game button
-const int button3       = 5;  // The right white arcade game button
-
 // Create a variable to control the length of the LED flashes
 const int LEDFlashingDelay = 200; // [ms]
 
@@ -72,15 +74,15 @@ unsigned long button3LastDebounceTime = 0;  // [ms]
 
 void setup() {
   // Setup the transistor pins
-  pinMode(LEDTransistor, OUTPUT);
+  pinMode(LEDTransistorPin, OUTPUT);
 
   // Setup the button pins
-  pinMode(button1, INPUT);
-  pinMode(button2, INPUT);
-  pinMode(button3, INPUT);
+  pinMode(button1Pin, INPUT);
+  pinMode(button2Pin, INPUT);
+  pinMode(button3Pin, INPUT);
 
   // Start the LED lights
-  digitalWrite(LEDTransistor, HIGH);
+  digitalWrite(LEDTransistorPin, HIGH);
 
   // Read the operating modes from the EEPROM
   chocolate_mode = (CHOCOLATE_MODE)EEPROM.read(eeAddressChocolateMode);
@@ -116,7 +118,7 @@ void readButtonPresses(){
 void readButton1() {
 
   // Read the current state of the blue arcade game button
-  button1Reading = digitalRead(button1);
+  button1Reading = digitalRead(button1Pin);
  
   // Reset the debounce timer of the blue arcade game button
   if (button1Reading != button1StatePrevious) {
@@ -143,7 +145,7 @@ void readButton1() {
 void readButton2() {
 
   // Read the current state of the left white arcade game button
-  button2Reading = digitalRead(button2);
+  button2Reading = digitalRead(button2Pin);
  
   // Reset the debounce timer of the left white arcade game button
   if (button2Reading != button2StatePrevious) {
@@ -170,7 +172,7 @@ void readButton2() {
 void readButton3() {
 
   // Read the current state of the right white arcade game button
-  button3Reading = digitalRead(button3);
+  button3Reading = digitalRead(button3Pin);
  
   // Reset the debounce timer of the right white arcade game button
   if (button3Reading != button3StatePrevious) {
@@ -317,14 +319,14 @@ void flashLEDs(int modeNumber) {
 
   // Flash the built-in LEDs a certain number of times corresponding to the mode number of the selected operating state
   for (int i = 0; i <= (modeNumber - 1); i++){
-    digitalWrite(LEDTransistor, LOW);
+    digitalWrite(LEDTransistorPin, LOW);
     delay (LEDFlashingDelay);
-    digitalWrite(LEDTransistor, HIGH);
+    digitalWrite(LEDTransistorPin, HIGH);
     delay (LEDFlashingDelay);
   }
       
   // Turn the built-in LEDs back on
-  digitalWrite(LEDTransistor, HIGH); 
+  digitalWrite(LEDTransistorPin, HIGH); 
 }
 
 
