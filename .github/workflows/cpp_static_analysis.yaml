@@ -1,0 +1,51 @@
+# Project name: Smartie Sorter 3000
+# File name:    cpp_static_analysis.yaml
+# File type:    GitHub Actions workflow
+# Created by:   Pieter van den Berg
+# Created on:   26 December 2026
+#
+# A GitHub Actions workflow that performs static analysis of the C++ codebase
+#
+
+name: C++ static analysis
+
+on: 
+  push:
+    paths:
+      - '.github/workflows/cpp_static_analysis.yaml'
+      - 'smartie_sorter/**'
+      - 'management/**'
+      - 'configuration/**'
+      - 'TCS3200_colour_sensor/**'
+  pull_request:
+    paths:
+      - '.github/workflows/cpp_static_analysis.yaml'
+      - 'smartie_sorter/**'
+      - 'management/**'
+      - 'configuration/**'
+      - 'TCS3200_colour_sensor/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  clang-format:
+    name: Check the formatting using Clang-Format
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout the Smartie Sorter repository
+        uses: actions/checkout@v7
+      
+      - name: Install Python
+        uses: actions/setup-python@v7
+        with:
+          python-version-file: ".python-version"
+      
+      - name: Install Clang-Format
+        run: python -m pip install -r requirements/clang_format.txt
+      
+      - name: Check the formatting using Clang-Format
+        run: make check-formatting
+

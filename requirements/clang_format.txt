@@ -1,0 +1,7 @@
+# Project name: Smartie Sorter 3000
+# File name:    .clang_format.txt
+# File type:    Python requirements file
+# Created by:   Pieter van den Berg
+# Created on:   26 December 2026
+
+clang-format==23.1.8
