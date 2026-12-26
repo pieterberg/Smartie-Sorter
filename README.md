@@ -17,7 +17,7 @@ A Makefile is provided that can be used to compile and upload the PlatformIO app
 The upload command can be used to compile and upload the smartie_sorter.cpp application to the Arduino Nano R4 board. Replace the `port` parameter with the relevant port of the Arduino Nano R4 board. The ports of the attached Arduino boards can be viewed by running `pio device list` in the terminal.
 
 ```shell
-make upload port=COM7
+make upload-smartie-sorter port=COM7
 ```
 
 The upload-management command can be used to compile and upload the management.cpp application to the Arduino Nano R4 board. Once again replace the `port` parameter with the relevant port of the Arduino Nano R4 board.

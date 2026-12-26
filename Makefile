@@ -4,27 +4,28 @@
 # Created by:   Pieter van den Berg
 # Created on:   5 July 2026
 
-# Set the default target to the upload command
+# Set the default target to the upload-smartie-sorter command
 .PHONY: default
-default: upload
+default: 
+	upload-smartie-sorter
 
 # Lint the smartie_sorter.cpp application
-.PHONY: check
+.PHONY: check-smartie-sorter
 check:
 	pio check -e smartie_sorter
 
 # Compile the smartie_sorter.cpp application
-.PHONY: compile
+.PHONY: compile-smartie-sorter
 compile:
 	pio run -e smartie_sorter
 
 # Upload the smartie_sorter.cpp application to the Arduino Nano R4 board
-.PHONY: upload
+.PHONY: upload-smartie-sorter
 upload:
 	pio run -e smartie_sorter -t upload --upload-port ${port}
 
 # Delete the build folder for the smartie_sorter.cpp application
-.PHONY: clean
+.PHONY: clean-smartie-sorter
 clean:
 	pio run -e smartie_sorter -t clean
 
