@@ -1,0 +1,9 @@
+# Project name: Smartie Sorter 3000
+# File name:    .platformio.txt
+# File type:    Python requirements file
+# Created by:   Pieter van den Berg
+# Created on:   26 December 2026
+
+# Use PlatformIO version 6.2 for the Smartie Sorter 3000 project
+
+platformio==6.2.0

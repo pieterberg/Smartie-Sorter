@@ -4,4 +4,6 @@
 # Created by:   Pieter van den Berg
 # Created on:   26 December 2026
 
+# Use Clang-Format version 23.1.8 for the static analysis
+
 clang-format==23.1.8
