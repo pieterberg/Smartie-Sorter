@@ -1,0 +1,22 @@
+# Project name: Smartie Sorter 3000
+# File name:    .clang-format
+# File type:    Clang-Format config file
+# Created by:   Pieter van den Berg
+# Created on:   26 December 2026
+
+# The Clang-Format config file used for the static analysis
+
+BasedOnStyle: LLVM
+
+# Remove the max line length limit
+ColumnLimit: 0
+
+# Define tabs to be equal to 2 spaces
+IndentWidth: 2
+TabWidth: 2
+UseTab: Never
+IndentCaseLabels: true
+
+# Use the attached braces style for the C++ codebase
+BreakBeforeBraces: Attach
+
