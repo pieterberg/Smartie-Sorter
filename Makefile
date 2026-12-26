@@ -49,4 +49,16 @@ upload-management:
 clean-management:
 	pio run -e management -t clean
 
+# Use all of the C++ directories from the static_analysis environment for the Clang-Format commands
+clang_format_directories := smartie_sorter management configuration TCS3200_colour_sensor
+
+# Check the formatting of the C++ codebase using Clang-Format
+.PHONY: check-formatting 
+check-formatting:
+	find $(clang_format_directories) -type f -a \( -name "*.cpp" -o -name "*.h" \) -exec clang-format --dry-run --Werror {} +
+
+# Fix the formatting of the C++ codebase using Clang-Format
+.PHONY: fix-formatting
+fix-formatting:
+	find $(clang_format_directories) -type f -a \( -name "*.cpp" -o -name "*.h" \) -exec clang-format -i {} +
 
