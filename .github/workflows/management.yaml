@@ -26,6 +26,9 @@ on:
       - 'TCS3200_colour_sensor/**'
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   compile:
     name: Build the management.cpp application
