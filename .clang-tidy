@@ -1,0 +1,12 @@
+# Project name: Smartie Sorter 3000
+# File name:    .clang-tidy
+# File type:    Clang-Tidy config file
+# Created by:   Pieter van den Berg
+# Created on:   26 December 2026
+
+# The config file for the PlatformIO Clang-Tidy check
+# PlatformIO enables all Clang-Tidy checks by default
+
+CheckOptions:
+  readability-identifier-naming.FunctionCase: camelBack
+
