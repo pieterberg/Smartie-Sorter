@@ -8,13 +8,12 @@
 
 #pragma once
 
-#include <Arduino.h>
-#include "calibrated_values.h"
 #include "TCS3200_colour_sensor.h"
+#include "calibrated_values.h"
+#include <Arduino.h>
 
 // Smartie colours
-enum Smartie
-{
+enum Smartie {
   RED,
   ORANGE,
   YELLOW,
@@ -34,4 +33,3 @@ void printCalibrationMenu();
 void calibrateColorFrequency(int selectedColour);
 void OpenSmartieColourCalibrationMenu();
 void calibrateSmartieColours(int selectedColour);
-

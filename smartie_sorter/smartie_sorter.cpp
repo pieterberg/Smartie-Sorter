@@ -16,19 +16,19 @@
 #include "timing.h"
 
 // Include the TCS3200 colour sensor library
-#include "calibrated_values.h"
 #include "TCS3200_colour_sensor.h"
+#include "calibrated_values.h"
 
 // Arduino Pins
 // ----------------------------------------------------------------- //
 
-  // Colour Sensor's pins
-  const int colourSensorS0 = 6;
-  const int colourSensorS1 = 5;
-  const int colourSensorS2 = 4;
-  const int colourSensorS3 = 3;
-  const int colourSensorLED = 7;
-  const int colourSensorOut = 2;
+// Colour Sensor's pins
+const int colourSensorS0 = 6;
+const int colourSensorS1 = 5;
+const int colourSensorS2 = 4;
+const int colourSensorS3 = 3;
+const int colourSensorLED = 7;
+const int colourSensorOut = 2;
 
 // ----------------------------------------------------------------- //
 
@@ -46,8 +46,7 @@ const int tolerance = 12;
 // Component Setup
 TCS3200_colour_sensor colourSensor(colourSensorS0, colourSensorS1, colourSensorS2, colourSensorS3, colourSensorLED, colourSensorOut);
 
-void setup()
-{
+void setup() {
   // Set up the TCS3200 color sensor
   colourSensor.setFrequencyScalingTo2Percent();
   colourSensor.turnOnLEDs();
@@ -61,28 +60,24 @@ void setup()
   printMainMenu();
 }
 
-void loop()
-{
+void loop() {
   char currentSelection = '0';
 
   currentSelection = Serial.read();
 
-  if (currentSelection == '1')
-  {
+  if (currentSelection == '1') {
     isCalibrating = true;
     isViewingColours = false;
   }
 
-  if (currentSelection == '2')
-  {
+  if (currentSelection == '2') {
     isViewingColours = true;
     isCalibrating = false;
 
     printDivider();
   }
 
-  if (currentSelection == 'q')
-  {
+  if (currentSelection == 'q') {
     isViewingColours = false;
     isCalibrating = false;
 
@@ -90,59 +85,56 @@ void loop()
     printMainMenu();
   }
 
-  if (isCalibrating)
-  {
+  if (isCalibrating) {
     printDivider();
     printCalibrationMenu();
   }
 
-  if (isViewingColours)
-  {
+  if (isViewingColours) {
     Smartie detectedSmartie;
 
     detectedSmartie = detectSmartieColour();
 
-    switch (detectedSmartie)
-    {
-    case RED:
-      Serial.println("   Red");
-      break;
+    switch (detectedSmartie) {
+      case RED:
+        Serial.println("   Red");
+        break;
 
-    case ORANGE:
-      Serial.println("   Orange");
-      break;
+      case ORANGE:
+        Serial.println("   Orange");
+        break;
 
-    case YELLOW:
-      Serial.println("   Yellow");
-      break;
+      case YELLOW:
+        Serial.println("   Yellow");
+        break;
 
-    case GREEN:
-      Serial.println("   Green");
-      break;
+      case GREEN:
+        Serial.println("   Green");
+        break;
 
-    case BLUE:
-      Serial.println("   Blue");
-      break;
+      case BLUE:
+        Serial.println("   Blue");
+        break;
 
-    case MAUVE:
-      Serial.println("   Mauve");
-      break;
+      case MAUVE:
+        Serial.println("   Mauve");
+        break;
 
-    case PINK:
-      Serial.println("   Pink");
-      break;
+      case PINK:
+        Serial.println("   Pink");
+        break;
 
-    case BROWN:
-      Serial.println("   Brown");
-      break;
+      case BROWN:
+        Serial.println("   Brown");
+        break;
 
-    case NO_SMARTIE:
-      Serial.println("   No Smartie");
-      break;
+      case NO_SMARTIE:
+        Serial.println("   No Smartie");
+        break;
 
-    case UNKNOWN_SMARTIE:
-      Serial.println("   Unknown");
-      break;
+      case UNKNOWN_SMARTIE:
+        Serial.println("   Unknown");
+        break;
     }
   }
 
@@ -151,8 +143,7 @@ void loop()
 
 // Function to detect which colour Smartie is placed in front of the colour sensor
 // Returns Smartie enum type
-Smartie detectSmartieColour()
-{
+Smartie detectSmartieColour() {
   int redRGBValue = 0;
   int greenRGBValue = 0;
   int blueRGBValue = 0;
@@ -164,8 +155,7 @@ Smartie detectSmartieColour()
   Smartie detectedSmartie;
 
   // Read the RGB value of the Smartie in fornt of the sensor
-  for (int i = 0; i < 10; i++)
-  {
+  for (int i = 0; i < 10; i++) {
     // Read the frequency given off by each diode
     currentRedReading = colourSensor.readRedRGB();
     currentGreenReading = colourSensor.readGreenRGB();
@@ -185,62 +175,43 @@ Smartie detectSmartieColour()
   blueRGBValue /= 10;
 
   // Determine which colour is placed in front of the sensor
-  if ((redRGBValue > redSmartieRedRGB - tolerance) && (redRGBValue < redSmartieRedRGB + tolerance) && (greenRGBValue > redSmartieGreenRGB - tolerance) && (greenRGBValue < redSmartieGreenRGB + tolerance) && (blueRGBValue > redSmartieBlueRGB - tolerance) && (blueRGBValue < redSmartieBlueRGB + tolerance))
-  {
+  if ((redRGBValue > redSmartieRedRGB - tolerance) && (redRGBValue < redSmartieRedRGB + tolerance) && (greenRGBValue > redSmartieGreenRGB - tolerance) && (greenRGBValue < redSmartieGreenRGB + tolerance) && (blueRGBValue > redSmartieBlueRGB - tolerance) && (blueRGBValue < redSmartieBlueRGB + tolerance)) {
     // Smartie is red
     detectedSmartie = RED;
     return detectedSmartie;
-  }
-  else if ((redRGBValue > orangeSmartieRedRGB - tolerance) && (redRGBValue < orangeSmartieRedRGB + tolerance) && (greenRGBValue > orangeSmartieGreenRGB - tolerance) && (greenRGBValue < orangeSmartieGreenRGB + tolerance) && (blueRGBValue > orangeSmartieBlueRGB - tolerance) && (blueRGBValue < orangeSmartieBlueRGB + tolerance))
-  {
+  } else if ((redRGBValue > orangeSmartieRedRGB - tolerance) && (redRGBValue < orangeSmartieRedRGB + tolerance) && (greenRGBValue > orangeSmartieGreenRGB - tolerance) && (greenRGBValue < orangeSmartieGreenRGB + tolerance) && (blueRGBValue > orangeSmartieBlueRGB - tolerance) && (blueRGBValue < orangeSmartieBlueRGB + tolerance)) {
     // Smartie is orange
     detectedSmartie = ORANGE;
     return detectedSmartie;
-  }
-  else if ((redRGBValue > yellowSmartieRedRGB - tolerance) && (redRGBValue < yellowSmartieRedRGB + tolerance) && (greenRGBValue > yellowSmartieGreenRGB - tolerance) && (greenRGBValue < yellowSmartieGreenRGB + tolerance) && (blueRGBValue > yellowSmartieBlueRGB - tolerance) && (blueRGBValue < yellowSmartieBlueRGB + tolerance))
-  {
+  } else if ((redRGBValue > yellowSmartieRedRGB - tolerance) && (redRGBValue < yellowSmartieRedRGB + tolerance) && (greenRGBValue > yellowSmartieGreenRGB - tolerance) && (greenRGBValue < yellowSmartieGreenRGB + tolerance) && (blueRGBValue > yellowSmartieBlueRGB - tolerance) && (blueRGBValue < yellowSmartieBlueRGB + tolerance)) {
     // Smartie is yellow
     detectedSmartie = YELLOW;
     return detectedSmartie;
-  }
-  else if ((redRGBValue > greenSmartieRedRGB - tolerance) && (redRGBValue < greenSmartieRedRGB + tolerance) && (greenRGBValue > greenSmartieGreenRGB - tolerance) && (greenRGBValue < greenSmartieGreenRGB + tolerance) && (blueRGBValue > greenSmartieBlueRGB - tolerance) && (blueRGBValue < greenSmartieBlueRGB + tolerance))
-  {
+  } else if ((redRGBValue > greenSmartieRedRGB - tolerance) && (redRGBValue < greenSmartieRedRGB + tolerance) && (greenRGBValue > greenSmartieGreenRGB - tolerance) && (greenRGBValue < greenSmartieGreenRGB + tolerance) && (blueRGBValue > greenSmartieBlueRGB - tolerance) && (blueRGBValue < greenSmartieBlueRGB + tolerance)) {
     // Smartie is green
     detectedSmartie = GREEN;
     return detectedSmartie;
-  }
-  else if ((redRGBValue > blueSmartieRedRGB - tolerance) && (redRGBValue < blueSmartieRedRGB + tolerance) && (greenRGBValue > blueSmartieGreenRGB - tolerance) && (greenRGBValue < blueSmartieGreenRGB + tolerance) && (blueRGBValue > blueSmartieBlueRGB - tolerance) && (blueRGBValue < blueSmartieBlueRGB + tolerance))
-  {
+  } else if ((redRGBValue > blueSmartieRedRGB - tolerance) && (redRGBValue < blueSmartieRedRGB + tolerance) && (greenRGBValue > blueSmartieGreenRGB - tolerance) && (greenRGBValue < blueSmartieGreenRGB + tolerance) && (blueRGBValue > blueSmartieBlueRGB - tolerance) && (blueRGBValue < blueSmartieBlueRGB + tolerance)) {
     // Smartie is blue
     detectedSmartie = BLUE;
     return detectedSmartie;
-  }
-  else if ((redRGBValue > mauveSmartieRedRGB - tolerance) && (redRGBValue < mauveSmartieRedRGB + tolerance) && (greenRGBValue > mauveSmartieGreenRGB - tolerance) && (greenRGBValue < mauveSmartieGreenRGB + tolerance) && (blueRGBValue > mauveSmartieBlueRGB - tolerance) && (blueRGBValue < mauveSmartieBlueRGB + tolerance))
-  {
+  } else if ((redRGBValue > mauveSmartieRedRGB - tolerance) && (redRGBValue < mauveSmartieRedRGB + tolerance) && (greenRGBValue > mauveSmartieGreenRGB - tolerance) && (greenRGBValue < mauveSmartieGreenRGB + tolerance) && (blueRGBValue > mauveSmartieBlueRGB - tolerance) && (blueRGBValue < mauveSmartieBlueRGB + tolerance)) {
     // Smartie is mauve
     detectedSmartie = MAUVE;
     return detectedSmartie;
-  }
-  else if ((redRGBValue > pinkSmartieRedRGB - tolerance) && (redRGBValue < pinkSmartieRedRGB + tolerance) && (greenRGBValue > pinkSmartieGreenRGB - tolerance) && (greenRGBValue < pinkSmartieGreenRGB + tolerance) && (blueRGBValue > pinkSmartieBlueRGB - tolerance) && (blueRGBValue < pinkSmartieBlueRGB + tolerance))
-  {
+  } else if ((redRGBValue > pinkSmartieRedRGB - tolerance) && (redRGBValue < pinkSmartieRedRGB + tolerance) && (greenRGBValue > pinkSmartieGreenRGB - tolerance) && (greenRGBValue < pinkSmartieGreenRGB + tolerance) && (blueRGBValue > pinkSmartieBlueRGB - tolerance) && (blueRGBValue < pinkSmartieBlueRGB + tolerance)) {
     // Smartie is pink
     detectedSmartie = PINK;
     return detectedSmartie;
-  }
-  else if ((redRGBValue > brownSmartieRedRGB - tolerance) && (redRGBValue < brownSmartieRedRGB + tolerance) && (greenRGBValue > brownSmartieGreenRGB - tolerance) && (greenRGBValue < brownSmartieGreenRGB + tolerance) && (blueRGBValue > brownSmartieBlueRGB - tolerance) && (blueRGBValue < brownSmartieBlueRGB + tolerance))
-  {
+  } else if ((redRGBValue > brownSmartieRedRGB - tolerance) && (redRGBValue < brownSmartieRedRGB + tolerance) && (greenRGBValue > brownSmartieGreenRGB - tolerance) && (greenRGBValue < brownSmartieGreenRGB + tolerance) && (blueRGBValue > brownSmartieBlueRGB - tolerance) && (blueRGBValue < brownSmartieBlueRGB + tolerance)) {
     // Smartie is brown
     detectedSmartie = BROWN;
     return detectedSmartie;
-  }
-  else if ((redRGBValue > noSmartieRedRGB - tolerance) && (redRGBValue < noSmartieRedRGB + tolerance) && (greenRGBValue > noSmartieGreenRGB - tolerance) && (greenRGBValue < noSmartieGreenRGB + tolerance) && (blueRGBValue > noSmartieBlueRGB - tolerance) && (blueRGBValue < noSmartieBlueRGB + tolerance))
-  {
+  } else if ((redRGBValue > noSmartieRedRGB - tolerance) && (redRGBValue < noSmartieRedRGB + tolerance) && (greenRGBValue > noSmartieGreenRGB - tolerance) && (greenRGBValue < noSmartieGreenRGB + tolerance) && (blueRGBValue > noSmartieBlueRGB - tolerance) && (blueRGBValue < noSmartieBlueRGB + tolerance)) {
     // No Smartie
     detectedSmartie = NO_SMARTIE;
     return detectedSmartie;
-  }
-  else
-  {
+  } else {
     // Unknown
     detectedSmartie = UNKNOWN_SMARTIE;
     return detectedSmartie;
@@ -251,8 +222,7 @@ Smartie detectSmartieColour()
 // ============================================================================================================================== //
 
 // Prints the main menu
-void printMainMenu()
-{
+void printMainMenu() {
   Serial.println("Arduino Smartie Sorter menu");
   Serial.println("Please select an option...");
 
@@ -262,12 +232,10 @@ void printMainMenu()
 }
 
 // Print divider
-void printDivider()
-{
+void printDivider() {
   Serial.println();
 
-  for (int i = 0; i < 72; i++)
-  {
+  for (int i = 0; i < 72; i++) {
     Serial.print("-");
   }
 
@@ -275,8 +243,7 @@ void printDivider()
 }
 
 // Print the calibration menu
-void printCalibrationMenu()
-{
+void printCalibrationMenu() {
   char currentSelection = '0';
 
   // Print the calibration menu
@@ -290,26 +257,22 @@ void printCalibrationMenu()
   Serial.println("   3. Calibrate Smartie colours");
 
   // Wait for selected calibration function
-  do
-  {
+  do {
     currentSelection = Serial.read();
   } while ((currentSelection != '1') && (currentSelection != '2') && (currentSelection != '3') && (currentSelection != 'q'));
 
   // Call the correct calibration function
-  if ((currentSelection == '1') || (currentSelection == '2'))
-  {
+  if ((currentSelection == '1') || (currentSelection == '2')) {
     // Call the calibration function with the selected colour
     calibrateColorFrequency((currentSelection - '0') - 1);
   }
 
-  if (currentSelection == '3')
-  {
+  if (currentSelection == '3') {
     OpenSmartieColourCalibrationMenu();
   }
 
   // Exit the calibration menu
-  if (currentSelection == 'q')
-  {
+  if (currentSelection == 'q') {
     isCalibrating = false;
     printDivider();
     printMainMenu();
@@ -318,8 +281,7 @@ void printCalibrationMenu()
 }
 
 // Calibrate the color sensor's frequencies
-void calibrateColorFrequency(int selectedColour)
-{
+void calibrateColorFrequency(int selectedColour) {
   int redFrequency = 0;
   int greenFrequency = 0;
   int blueFrequency = 0;
@@ -341,14 +303,12 @@ void calibrateColorFrequency(int selectedColour)
   Serial.println();
   Serial.println();
 
-  do
-  {
+  do {
     currentSelection = Serial.read();
   } while ((currentSelection != 'c') && (currentSelection != 'q'));
 
   // Return if 'q' is entered
-  if (currentSelection == 'q')
-  {
+  if (currentSelection == 'q') {
     Serial.print("Canceling calibration for ");
     Serial.print(sensorCalibrationOptions[selectedColour]);
     Serial.println();
@@ -357,8 +317,7 @@ void calibrateColorFrequency(int selectedColour)
 
   Serial.println("\t\tRed\tGreen\tBlue");
 
-  for (int i = 0; i < 10; i++)
-  {
+  for (int i = 0; i < 10; i++) {
     // Read the frequency given off by each diode
     currentRedReading = colourSensor.readRedFrequency();
     currentGreenReading = colourSensor.readGreenFrequency();
@@ -373,8 +332,7 @@ void calibrateColorFrequency(int selectedColour)
     Serial.print(i + 1);
 
     // Aligns spacing before colon
-    if (i != 9)
-    {
+    if (i != 9) {
       Serial.print(" ");
     }
 
@@ -408,12 +366,10 @@ void calibrateColorFrequency(int selectedColour)
 }
 
 // Print the Smartie colour calibration menu
-void OpenSmartieColourCalibrationMenu()
-{
+void OpenSmartieColourCalibrationMenu() {
   char currentSelection = '0';
 
-  do
-  {
+  do {
     // Print a divider before the Smartie colour calibration menu
     printDivider();
 
@@ -433,21 +389,18 @@ void OpenSmartieColourCalibrationMenu()
     Serial.println("   8. Calibrate Brown");
     Serial.println("   9. Calibrate No Smartie");
 
-    do
-    {
+    do {
       currentSelection = Serial.read();
     } while ((currentSelection != '1') && (currentSelection != '2') && (currentSelection != '3') && (currentSelection != '4') && (currentSelection != '5') && (currentSelection != '6') && (currentSelection != '7') && (currentSelection != '8') && (currentSelection != '9') && (currentSelection != 'q'));
 
-    if ((currentSelection == '1') || (currentSelection == '2') || (currentSelection == '3') || (currentSelection == '4') || (currentSelection == '5') || (currentSelection == '6') || (currentSelection == '7') || (currentSelection == '8') || (currentSelection == '9'))
-    {
+    if ((currentSelection == '1') || (currentSelection == '2') || (currentSelection == '3') || (currentSelection == '4') || (currentSelection == '5') || (currentSelection == '6') || (currentSelection == '7') || (currentSelection == '8') || (currentSelection == '9')) {
       calibrateSmartieColours((currentSelection - '0') - 1);
     }
   } while (currentSelection != 'q');
 }
 
 // Function to calibrate the RGB vaue of the Smarties
-void calibrateSmartieColours(int selectedColour)
-{
+void calibrateSmartieColours(int selectedColour) {
   int redRGBValue = 0;
   int greenRGBValue = 0;
   int blueRGBValue = 0;
@@ -470,14 +423,12 @@ void calibrateSmartieColours(int selectedColour)
   Serial.println();
   Serial.println();
 
-  do
-  {
+  do {
     currentSelection = Serial.read();
   } while ((currentSelection != 'c') && (currentSelection != 'q'));
 
   // Return to calibration menu if 'q' is entered
-  if (currentSelection == 'q')
-  {
+  if (currentSelection == 'q') {
     Serial.print("Canceling calibration for ");
     Serial.print(smartieColours[selectedColour]);
     Serial.println();
@@ -486,8 +437,7 @@ void calibrateSmartieColours(int selectedColour)
 
   Serial.println("\t\tRed\tGreen\tBlue");
 
-  for (int i = 0; i < 10; i++)
-  {
+  for (int i = 0; i < 10; i++) {
     // Read the frequency given off by each diode
     currentRedReading = colourSensor.readRedRGB();
     currentGreenReading = colourSensor.readGreenRGB();
@@ -502,8 +452,7 @@ void calibrateSmartieColours(int selectedColour)
     Serial.print(i + 1);
 
     // Aligns spacing before colon
-    if (i != 9)
-    {
+    if (i != 9) {
       Serial.print(" ");
     }
 
@@ -527,16 +476,12 @@ void calibrateSmartieColours(int selectedColour)
   Serial.print("   ");
   Serial.print(smartieColours[selectedColour]);
 
-  if (selectedColour == 8)
-  {
+  if (selectedColour == 8) {
     Serial.print(" S. RGB ");
-  }
-  else
-  {
+  } else {
     Serial.print(" RGB");
 
-    for (unsigned int i = 0; i < 6 - (smartieColours[selectedColour]).length(); i++)
-    {
+    for (unsigned int i = 0; i < 6 - (smartieColours[selectedColour]).length(); i++) {
       Serial.print(" ");
     }
   }
