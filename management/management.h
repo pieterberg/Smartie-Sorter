@@ -52,5 +52,3 @@ void resetNumberOfSortedMMs();
 
 // The divider that separates the different menu screens
 void printDivider();
-
-

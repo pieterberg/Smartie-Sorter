@@ -28,9 +28,9 @@
 #include "timing.h"
 
 // Define an enum for keeping track of the calibration states of the servo stops
-enum CALIBRATION_STATE: uint8_t {
+enum CALIBRATION_STATE : uint8_t {
   OUT_OF_DATE = 0,
-  CALIBRATED  = 1
+  CALIBRATED = 1
 };
 
 // Define the servo motors
@@ -57,14 +57,12 @@ void setup() {
 
   // Print a divider
   printDivider();
-
 }
 
 void loop() {
 
   // Print the main menu
   printMainMenu();
-
 }
 
 // A function for printing the main menu
@@ -97,13 +95,13 @@ void printMainMenu() {
   switch (current_selection) {
     case '1':
       printEEPROMMenu();
-      break; 
+      break;
     case '2':
       printServoCalibrationMenu();
       break;
     case '4':
       printSortingDataMenu();
-      break;     
+      break;
   }
 }
 
@@ -140,7 +138,7 @@ void printSortingDataMenu() {
       viewSortedSmarties();
       break;
     case '2':
-      viewSortedMMs(); 
+      viewSortedMMs();
       break;
     case '3':
       confirmResetNumberOfSortedSmarties();
@@ -149,7 +147,7 @@ void printSortingDataMenu() {
       confirmResetNumberOfSortedMMs();
       break;
     case '5':
-      break;  
+      break;
   }
 }
 
@@ -165,7 +163,7 @@ void printEEPROMMenu() {
   Serial.println();
 
   // Print the list of EEPROM settings
-  Serial.println(F("   1. Initialise the EEPROM")); 
+  Serial.println(F("   1. Initialise the EEPROM"));
   Serial.println(F("   2. Return to the main menu"));
   Serial.println();
 
@@ -183,7 +181,7 @@ void printEEPROMMenu() {
       confirmInitialiseEEPROM();
       break;
     case '2':
-      break;    
+      break;
   }
 }
 
@@ -199,7 +197,7 @@ void printServoCalibrationMenu() {
   Serial.println();
 
   // Print the list of servos
-  Serial.println(F("   1. Calibrate smartie arm servo")); 
+  Serial.println(F("   1. Calibrate smartie arm servo"));
   Serial.println(F("   2. Calibrate smartie hopper servo"));
   Serial.println(F("   3. Return to the main menu"));
   Serial.println();
@@ -254,7 +252,7 @@ void printSmartieArmServoCalibrationMenu() {
 
   if (smartieArmServoStop3CalibrationState == OUT_OF_DATE) {
     smartieArmServoStop3CalibrationStateMessage = " (out of date)";
-  } 
+  }
 
   // Print the introduction
   Serial.println(F("Smartie Arm Servo calibration menu"));
@@ -262,10 +260,10 @@ void printSmartieArmServoCalibrationMenu() {
   Serial.println();
 
   // Print the list of Smartie Arm Servo calibration options
-  Serial.println("   1. Calibrate servo stop 1" + smartieArmServoStop1CalibrationStateMessage); 
+  Serial.println("   1. Calibrate servo stop 1" + smartieArmServoStop1CalibrationStateMessage);
   Serial.println("   2. Calibrate servo stop 2" + smartieArmServoStop2CalibrationStateMessage);
   Serial.println("   3. Calibrate servo stop 3" + smartieArmServoStop3CalibrationStateMessage);
-  Serial.println("   4. View servo stop 1" + smartieArmServoStop1CalibrationStateMessage); 
+  Serial.println("   4. View servo stop 1" + smartieArmServoStop1CalibrationStateMessage);
   Serial.println("   5. View servo stop 2" + smartieArmServoStop2CalibrationStateMessage);
   Serial.println("   6. View servo stop 3" + smartieArmServoStop3CalibrationStateMessage);
   Serial.println(F("   7. Return to the servo calibration menu"));
@@ -283,7 +281,7 @@ void printSmartieArmServoCalibrationMenu() {
   // Call the selected option
   switch (current_selection) {
     case '1':
-      resetSmartieArmServoCalibrationStates();  
+      resetSmartieArmServoCalibrationStates();
       break;
     case '2':
       calibrateSmartieArmServoStop2();
@@ -296,11 +294,11 @@ void printSmartieArmServoCalibrationMenu() {
       break;
     case '5':
       canViewSmartieArmServoStop2();
-      break;  
+      break;
     case '6':
       canViewSmartieArmServoStop3();
       break;
-    case '7': 
+    case '7':
       printServoCalibrationMenu();
       break;
     case '8':
@@ -316,7 +314,7 @@ void resetSmartieArmServoCalibrationStates() {
 
   // Print the explanation
   Serial.println(F("Please remove the Smartie Arm from the Smartie Arm Servo"));
-  Serial.println(F("This will reset all of the calibration states of the three Smartie Arm Servo stops")); 
+  Serial.println(F("This will reset all of the calibration states of the three Smartie Arm Servo stops"));
   Serial.println();
 
   // Print the list of options
@@ -340,7 +338,7 @@ void resetSmartieArmServoCalibrationStates() {
       // Print the list of options
       Serial.println(F("Please select an option..."));
       Serial.println();
-      Serial.println(F("   1. Return to the Smartie Arm Servo calibration menu")); 
+      Serial.println(F("   1. Return to the Smartie Arm Servo calibration menu"));
       Serial.println();
 
       // Read the selected navigational option
@@ -376,7 +374,7 @@ void calibrateSmartieArmServoStop1() {
 
   // The Savöx SH 0255 MG micro servo has an operating range of 1000 µs to 2000 µs (90°)
   // and a maximum range of 800 µs to 2200 µs (145°)
-  uint16_t current_position = 2000;  // [µs]
+  uint16_t current_position = 2000; // [µs]
 
   // Initialise the Smartie Arm Servo to 2000 µs
   smartieArmServo.attach(smartieArmServoPin);
@@ -385,13 +383,13 @@ void calibrateSmartieArmServoStop1() {
   // Print the introduction
   Serial.println(F("Smartie Arm Servo stop 1 calibration"));
   Serial.println();
- 
+
   // Print the list of calibration options
   Serial.println(F("Please select an option..."));
   Serial.println();
-  Serial.println(F("   1. 10 µs anti-clockwise")); 
+  Serial.println(F("   1. 10 µs anti-clockwise"));
   Serial.println(F("   2.  5 µs anti-clockwise"));
-  Serial.println(F("   3. 10 µs clockwise")); 
+  Serial.println(F("   3. 10 µs clockwise"));
   Serial.println(F("   4.  5 µs clockwise"));
   Serial.println(F("   5. Abort calibration"));
   Serial.println(F("   6. Confirm and save"));
@@ -419,14 +417,14 @@ void calibrateSmartieArmServoStop1() {
         current_position += 5;
         smartieArmServo.writeMicroseconds(current_position);
         break;
-      case '5': 
+      case '5':
         smartieArmServo.detach();
         Serial.println(F("Calibration aborted"));
         Serial.println();
         break;
       case '6':
         // Save the calibrated position in the EEPROM
-        smartieArmServo.detach();       
+        smartieArmServo.detach();
         EEPROM.put(eeAddressSmartieArmServoStop1, current_position);
         EEPROM.put(eeAddressSmartieArmServoStop1CalibrationState, CALIBRATED);
         Serial.println(F("Calibration successful"));
@@ -457,14 +455,14 @@ void calibrateSmartieArmServoStop2() {
   // Print the introduction
   Serial.println(F("Smartie Arm Servo stop 2 calibration"));
   Serial.println();
- 
+
   // Print the list of calibration options
   Serial.println(F("Please select an option..."));
   Serial.println();
-  Serial.println(F("   1. 100 µs anti-clockwise")); 
+  Serial.println(F("   1. 100 µs anti-clockwise"));
   Serial.println(F("   2.  50 µs anti-clockwise"));
   Serial.println(F("   3.   5 µs anti-clockwise"));
-  Serial.println(F("   4. 100 µs clockwise")); 
+  Serial.println(F("   4. 100 µs clockwise"));
   Serial.println(F("   5.  50 µs clockwise"));
   Serial.println(F("   6.   5 µs clockwise"));
   Serial.println(F("   7. Abort calibration"));
@@ -501,14 +499,14 @@ void calibrateSmartieArmServoStop2() {
         current_position += 5;
         smartieArmServo.writeMicroseconds(current_position);
         break;
-      case '7': 
+      case '7':
         smartieArmServo.detach();
         Serial.println(F("Calibration aborted"));
         Serial.println();
         break;
       case '8':
         // Save the calibrated position in the EEPROM
-        smartieArmServo.detach();       
+        smartieArmServo.detach();
         EEPROM.put(eeAddressSmartieArmServoStop2, current_position);
         EEPROM.put(eeAddressSmartieArmServoStop2CalibrationState, CALIBRATED);
         Serial.println(F("Calibration successful"));
@@ -539,14 +537,14 @@ void calibrateSmartieArmServoStop3() {
   // Print the introduction
   Serial.println(F("Smartie Arm Servo stop 3 calibration"));
   Serial.println();
- 
+
   // Print the list of calibration options
   Serial.println(F("Please select an option..."));
   Serial.println();
-  Serial.println(F("   1. 100 µs anti-clockwise")); 
+  Serial.println(F("   1. 100 µs anti-clockwise"));
   Serial.println(F("   2.  50 µs anti-clockwise"));
   Serial.println(F("   3.   5 µs anti-clockwise"));
-  Serial.println(F("   4. 100 µs clockwise")); 
+  Serial.println(F("   4. 100 µs clockwise"));
   Serial.println(F("   5.  50 µs clockwise"));
   Serial.println(F("   6.   5 µs clockwise"));
   Serial.println(F("   7. Abort calibration"));
@@ -583,14 +581,14 @@ void calibrateSmartieArmServoStop3() {
         current_position += 5;
         smartieArmServo.writeMicroseconds(current_position);
         break;
-      case '7': 
+      case '7':
         smartieArmServo.detach();
         Serial.println(F("Calibration aborted"));
         Serial.println();
         break;
       case '8':
         // Save the calibrated position in the EEPROM
-        smartieArmServo.detach();       
+        smartieArmServo.detach();
         EEPROM.put(eeAddressSmartieArmServoStop3, current_position);
         EEPROM.put(eeAddressSmartieArmServoStop3CalibrationState, CALIBRATED);
         Serial.println(F("Calibration successful"));
@@ -617,17 +615,16 @@ void canViewSmartieArmServoStop1() {
   EEPROM.get(eeAddressSmartieArmServoStop1CalibrationState, smartieArmServoStop1CalibrationState);
 
   if (smartieArmServoStop1CalibrationState == CALIBRATED) {
-    viewSmartieArmServoStop1(); 
-  } 
-  else if (smartieArmServoStop1CalibrationState == OUT_OF_DATE) {
+    viewSmartieArmServoStop1();
+  } else if (smartieArmServoStop1CalibrationState == OUT_OF_DATE) {
     Serial.println(F("The calibration of the 1st stop of the Smartie Arm Servo stop is out of date"));
     Serial.println(F("Please calibrate the stop before viewing"));
-    Serial.println();  
+    Serial.println();
 
     // Print the list of options
     Serial.println(F("Please select an option..."));
     Serial.println();
-    Serial.println(F("   1. Return to the Smartie Arm Servo calibration menu")); 
+    Serial.println(F("   1. Return to the Smartie Arm Servo calibration menu"));
     Serial.println();
 
     // Read the selected navigational option
@@ -652,17 +649,16 @@ void canViewSmartieArmServoStop2() {
   EEPROM.get(eeAddressSmartieArmServoStop2CalibrationState, smartieArmServoStop2CalibrationState);
 
   if (smartieArmServoStop2CalibrationState == CALIBRATED) {
-    viewSmartieArmServoStop2(); 
-  } 
-  else if (smartieArmServoStop2CalibrationState == OUT_OF_DATE) {
+    viewSmartieArmServoStop2();
+  } else if (smartieArmServoStop2CalibrationState == OUT_OF_DATE) {
     Serial.println(F("The calibration of the 2nd stop of the Smartie Arm Servo stop is out of date"));
     Serial.println(F("Please calibrate the stop before viewing"));
-    Serial.println();  
+    Serial.println();
 
     // Print the list of options
     Serial.println(F("Please select an option..."));
     Serial.println();
-    Serial.println(F("   1. Return to the Smartie Arm Servo calibration menu")); 
+    Serial.println(F("   1. Return to the Smartie Arm Servo calibration menu"));
     Serial.println();
 
     // Read the selected navigational option
@@ -687,17 +683,16 @@ void canViewSmartieArmServoStop3() {
   EEPROM.get(eeAddressSmartieArmServoStop3CalibrationState, smartieArmServoStop3CalibrationState);
 
   if (smartieArmServoStop3CalibrationState == CALIBRATED) {
-    viewSmartieArmServoStop3(); 
-  } 
-  else if (smartieArmServoStop3CalibrationState == OUT_OF_DATE) {
+    viewSmartieArmServoStop3();
+  } else if (smartieArmServoStop3CalibrationState == OUT_OF_DATE) {
     Serial.println(F("The calibration of the 3rd stop of the Smartie Arm Servo stop is out of date"));
     Serial.println(F("Please calibrate the stop before viewing"));
-    Serial.println();  
+    Serial.println();
 
     // Print the list of options
     Serial.println(F("Please select an option..."));
     Serial.println();
-    Serial.println(F("   1. Return to the Smartie Arm Servo calibration menu")); 
+    Serial.println(F("   1. Return to the Smartie Arm Servo calibration menu"));
     Serial.println();
 
     // Read the selected navigational option
@@ -726,11 +721,11 @@ void viewSmartieArmServoStop1() {
   EEPROM.get(eeAddressSmartieArmServoStop1, current_position);
   smartieArmServo.attach(smartieArmServoPin);
   smartieArmServo.writeMicroseconds(current_position);
- 
+
   // Print the list of options
   Serial.println(F("Please select an option..."));
   Serial.println();
-  Serial.println(F("   1. Return to the Smartie Arm Servo calibration menu")); 
+  Serial.println(F("   1. Return to the Smartie Arm Servo calibration menu"));
   Serial.println();
 
   // Read the selected navigational option
@@ -739,7 +734,7 @@ void viewSmartieArmServoStop1() {
   } while (current_selection != '1');
 
   // Detach the Smartie Arm Servo
-  smartieArmServo.detach(); 
+  smartieArmServo.detach();
 
   // Return to the Smartie Arm Servo calibration menu
   printDivider();
@@ -761,11 +756,11 @@ void viewSmartieArmServoStop2() {
   EEPROM.get(eeAddressSmartieArmServoStop2, current_position);
   smartieArmServo.attach(smartieArmServoPin);
   smartieArmServo.writeMicroseconds(current_position);
- 
+
   // Print the list of options
   Serial.println(F("Please select an option..."));
   Serial.println();
-  Serial.println(F("   1. Return to the Smartie Arm Servo calibration menu")); 
+  Serial.println(F("   1. Return to the Smartie Arm Servo calibration menu"));
   Serial.println();
 
   // Read the selected navigational option
@@ -774,7 +769,7 @@ void viewSmartieArmServoStop2() {
   } while (current_selection != '1');
 
   // Detach the Smartie Arm Servo
-  smartieArmServo.detach(); 
+  smartieArmServo.detach();
 
   // Return to the Smartie Arm Servo calibration menu
   printDivider();
@@ -796,11 +791,11 @@ void viewSmartieArmServoStop3() {
   EEPROM.get(eeAddressSmartieArmServoStop3, current_position);
   smartieArmServo.attach(smartieArmServoPin);
   smartieArmServo.writeMicroseconds(current_position);
- 
+
   // Print the list of options
   Serial.println(F("Please select an option..."));
   Serial.println();
-  Serial.println(F("   1. Return to the Smartie Arm Servo calibration menu")); 
+  Serial.println(F("   1. Return to the Smartie Arm Servo calibration menu"));
   Serial.println();
 
   // Read the selected navigational option
@@ -809,7 +804,7 @@ void viewSmartieArmServoStop3() {
   } while (current_selection != '1');
 
   // Detach the Smartie Arm Servo
-  smartieArmServo.detach(); 
+  smartieArmServo.detach();
 
   // Return to the Smartie Arm Servo calibration menu
   printDivider();
@@ -846,9 +841,9 @@ void printSmartieHopperServoCalibrationMenu() {
   Serial.println();
 
   // Print the list of Smartie Hopper Servo calibration options
-  Serial.println("   1. Calibrate servo stop 1" + smartieHopperServoStop1CalibrationStateMessage); 
+  Serial.println("   1. Calibrate servo stop 1" + smartieHopperServoStop1CalibrationStateMessage);
   Serial.println("   2. Calibrate servo stop 2" + smartieHopperServoStop2CalibrationStateMessage);
-  Serial.println("   3. View servo stop 1" + smartieHopperServoStop1CalibrationStateMessage); 
+  Serial.println("   3. View servo stop 1" + smartieHopperServoStop1CalibrationStateMessage);
   Serial.println("   4. View servo stop 2" + smartieHopperServoStop2CalibrationStateMessage);
   Serial.println(F("   5. Return to the servo calibration menu"));
   Serial.println(F("   6. Return to the main menu"));
@@ -876,7 +871,7 @@ void printSmartieHopperServoCalibrationMenu() {
     case '4':
       viewSmartieHopperServoStop2();
       break;
-    case '5': 
+    case '5':
       printServoCalibrationMenu();
       break;
     case '6':
@@ -892,7 +887,7 @@ void calibrateSmartieHopperServoStop1() {
 
   // The Savöx SH 0255 MG micro servo has an operating range of 1000 µs to 2000 µs (90°)
   // and a maximum range of 800 µs to 2200 µs (145°)
-  uint16_t current_position = 2000;  // [µs]
+  uint16_t current_position = 2000; // [µs]
 
   // Initialise the Smartie Hopper Servo to 2000 µs
   smartieHopperServo.attach(smartieHopperServoPin);
@@ -901,13 +896,13 @@ void calibrateSmartieHopperServoStop1() {
   // Print the introduction
   Serial.println(F("Smartie Hopper Servo stop 1 calibration"));
   Serial.println();
- 
+
   // Print the list of calibration options
   Serial.println(F("Please select an option..."));
   Serial.println();
-  Serial.println(F("   1. 10 µs anti-clockwise")); 
+  Serial.println(F("   1. 10 µs anti-clockwise"));
   Serial.println(F("   2.  5 µs anti-clockwise"));
-  Serial.println(F("   3. 10 µs clockwise")); 
+  Serial.println(F("   3. 10 µs clockwise"));
   Serial.println(F("   4.  5 µs clockwise"));
   Serial.println(F("   5. Abort calibration"));
   Serial.println(F("   6. Confirm and save"));
@@ -935,14 +930,14 @@ void calibrateSmartieHopperServoStop1() {
         current_position += 5;
         smartieHopperServo.writeMicroseconds(current_position);
         break;
-      case '5': 
+      case '5':
         smartieHopperServo.detach();
         Serial.println(F("Calibration aborted"));
         Serial.println();
         break;
       case '6':
         // Save the calibrated position in the EEPROM
-        smartieHopperServo.detach();       
+        smartieHopperServo.detach();
         EEPROM.put(eeAddressSmartieHopperServoStop1, current_position);
         EEPROM.put(eeAddressSmartieHopperServoStop1CalibrationState, CALIBRATED);
         Serial.println(F("Calibration successful"));
@@ -973,14 +968,14 @@ void calibrateSmartieHopperServoStop2() {
   // Print the introduction
   Serial.println(F("Smartie Hopper Servo stop 2 calibration"));
   Serial.println();
- 
+
   // Print the list of calibration options
   Serial.println(F("Please select an option..."));
   Serial.println();
-  Serial.println(F("   1. 100 µs anti-clockwise")); 
+  Serial.println(F("   1. 100 µs anti-clockwise"));
   Serial.println(F("   2.  50 µs anti-clockwise"));
   Serial.println(F("   3.   5 µs anti-clockwise"));
-  Serial.println(F("   4. 100 µs clockwise")); 
+  Serial.println(F("   4. 100 µs clockwise"));
   Serial.println(F("   5.  50 µs clockwise"));
   Serial.println(F("   6.   5 µs clockwise"));
   Serial.println(F("   7. Abort calibration"));
@@ -1017,14 +1012,14 @@ void calibrateSmartieHopperServoStop2() {
         current_position += 5;
         smartieHopperServo.writeMicroseconds(current_position);
         break;
-      case '7': 
+      case '7':
         smartieHopperServo.detach();
         Serial.println(F("Calibration aborted"));
         Serial.println();
         break;
       case '8':
         // Save the calibrated position in the EEPROM
-        smartieHopperServo.detach();       
+        smartieHopperServo.detach();
         EEPROM.put(eeAddressSmartieHopperServoStop2, current_position);
         EEPROM.put(eeAddressSmartieHopperServoStop2CalibrationState, CALIBRATED);
         Serial.println(F("Calibration successful"));
@@ -1055,11 +1050,11 @@ void viewSmartieHopperServoStop1() {
   EEPROM.get(eeAddressSmartieHopperServoStop1, current_position);
   smartieHopperServo.attach(smartieHopperServoPin);
   smartieHopperServo.writeMicroseconds(current_position);
- 
+
   // Print the list of options
   Serial.println(F("Please select an option..."));
   Serial.println();
-  Serial.println(F("   1. Return to the Smartie Hopper Servo calibration menu")); 
+  Serial.println(F("   1. Return to the Smartie Hopper Servo calibration menu"));
   Serial.println();
 
   // Read the selected navigational option
@@ -1068,7 +1063,7 @@ void viewSmartieHopperServoStop1() {
   } while (current_selection != '1');
 
   // Detach the Smartie Hopper Servo
-  smartieHopperServo.detach(); 
+  smartieHopperServo.detach();
 
   // Return to the Smartie Hopper Servo calibration menu
   printDivider();
@@ -1090,11 +1085,11 @@ void viewSmartieHopperServoStop2() {
   EEPROM.get(eeAddressSmartieHopperServoStop2, current_position);
   smartieHopperServo.attach(smartieHopperServoPin);
   smartieHopperServo.writeMicroseconds(current_position);
- 
+
   // Print the list of options
   Serial.println(F("Please select an option..."));
   Serial.println();
-  Serial.println(F("   1. Return to the Smartie Hopper Servo calibration menu")); 
+  Serial.println(F("   1. Return to the Smartie Hopper Servo calibration menu"));
   Serial.println();
 
   // Read the selected navigational option
@@ -1103,7 +1098,7 @@ void viewSmartieHopperServoStop2() {
   } while (current_selection != '1');
 
   // Detach the Smartie Hopper Servo
-  smartieHopperServo.detach(); 
+  smartieHopperServo.detach();
 
   // Return to the Smartie Hopper Servo calibration menu
   printDivider();
@@ -1117,14 +1112,14 @@ void viewSortedSmarties() {
   char current_selection = '0';
 
   // Create variables to store the number of sorted Smarties stored in the EEPROM
-  uint16_t totalNumberOfSortedSmartiesRed     = 0;
-  uint16_t totalNumberOfSortedSmartiesOrange  = 0;
-  uint16_t totalNumberOfSortedSmartiesYellow  = 0;
-  uint16_t totalNumberOfSortedSmartiesGreen   = 0;
-  uint16_t totalNumberOfSortedSmartiesBlue    = 0;
-  uint16_t totalNumberOfSortedSmartiesMauve   = 0;
-  uint16_t totalNumberOfSortedSmartiesPink    = 0;
-  uint16_t totalNumberOfSortedSmartiesBrown   = 0;
+  uint16_t totalNumberOfSortedSmartiesRed = 0;
+  uint16_t totalNumberOfSortedSmartiesOrange = 0;
+  uint16_t totalNumberOfSortedSmartiesYellow = 0;
+  uint16_t totalNumberOfSortedSmartiesGreen = 0;
+  uint16_t totalNumberOfSortedSmartiesBlue = 0;
+  uint16_t totalNumberOfSortedSmartiesMauve = 0;
+  uint16_t totalNumberOfSortedSmartiesPink = 0;
+  uint16_t totalNumberOfSortedSmartiesBrown = 0;
   uint16_t totalNumberOfSortedSmartiesUnknown = 0;
 
   // Print the introduction
@@ -1132,15 +1127,24 @@ void viewSortedSmarties() {
   Serial.println();
 
   // Print the number of sorted Smarties stored in the EEPROM
-  Serial.print(F("   Red:     ")); Serial.println(EEPROM.get(eeAddressTotalNumberOfSortedSmartiesRed, totalNumberOfSortedSmartiesRed));
-  Serial.print(F("   Orange:  ")); Serial.println(EEPROM.get(eeAddressTotalNumberOfSortedSmartiesOrange, totalNumberOfSortedSmartiesOrange));
-  Serial.print(F("   Yellow:  ")); Serial.println(EEPROM.get(eeAddressTotalNumberOfSortedSmartiesYellow, totalNumberOfSortedSmartiesYellow));
-  Serial.print(F("   Green:   ")); Serial.println(EEPROM.get(eeAddressTotalNumberOfSortedSmartiesGreen, totalNumberOfSortedSmartiesGreen));
-  Serial.print(F("   Blue:    ")); Serial.println(EEPROM.get(eeAddressTotalNumberOfSortedSmartiesBlue, totalNumberOfSortedSmartiesBlue));
-  Serial.print(F("   Mauve:   ")); Serial.println(EEPROM.get(eeAddressTotalNumberOfSortedSmartiesMauve, totalNumberOfSortedSmartiesMauve));
-  Serial.print(F("   Pink:    ")); Serial.println(EEPROM.get(eeAddressTotalNumberOfSortedSmartiesPink, totalNumberOfSortedSmartiesPink));
-  Serial.print(F("   Brown:   ")); Serial.println(EEPROM.get(eeAddressTotalNumberOfSortedSmartiesBrown, totalNumberOfSortedSmartiesBrown));
-  Serial.print(F("   Unknown: ")); Serial.println(EEPROM.get(eeAddressTotalNumberOfSortedSmartiesUnknown, totalNumberOfSortedSmartiesUnknown));
+  Serial.print(F("   Red:     "));
+  Serial.println(EEPROM.get(eeAddressTotalNumberOfSortedSmartiesRed, totalNumberOfSortedSmartiesRed));
+  Serial.print(F("   Orange:  "));
+  Serial.println(EEPROM.get(eeAddressTotalNumberOfSortedSmartiesOrange, totalNumberOfSortedSmartiesOrange));
+  Serial.print(F("   Yellow:  "));
+  Serial.println(EEPROM.get(eeAddressTotalNumberOfSortedSmartiesYellow, totalNumberOfSortedSmartiesYellow));
+  Serial.print(F("   Green:   "));
+  Serial.println(EEPROM.get(eeAddressTotalNumberOfSortedSmartiesGreen, totalNumberOfSortedSmartiesGreen));
+  Serial.print(F("   Blue:    "));
+  Serial.println(EEPROM.get(eeAddressTotalNumberOfSortedSmartiesBlue, totalNumberOfSortedSmartiesBlue));
+  Serial.print(F("   Mauve:   "));
+  Serial.println(EEPROM.get(eeAddressTotalNumberOfSortedSmartiesMauve, totalNumberOfSortedSmartiesMauve));
+  Serial.print(F("   Pink:    "));
+  Serial.println(EEPROM.get(eeAddressTotalNumberOfSortedSmartiesPink, totalNumberOfSortedSmartiesPink));
+  Serial.print(F("   Brown:   "));
+  Serial.println(EEPROM.get(eeAddressTotalNumberOfSortedSmartiesBrown, totalNumberOfSortedSmartiesBrown));
+  Serial.print(F("   Unknown: "));
+  Serial.println(EEPROM.get(eeAddressTotalNumberOfSortedSmartiesUnknown, totalNumberOfSortedSmartiesUnknown));
   Serial.println();
 
   Serial.println(F("Please select an option..."));
@@ -1165,7 +1169,7 @@ void viewSortedSmarties() {
       printSortingDataMenu();
       break;
     case '2':
-      break;   
+      break;
   }
 }
 
@@ -1176,12 +1180,12 @@ void viewSortedMMs() {
   char current_selection = '0';
 
   // Create variables to store the number of sorted M&M's stored in the EEPROM
-  uint16_t totalNumberOfSortedMMsRed     = 0;
-  uint16_t totalNumberOfSortedMMsOrange  = 0;
-  uint16_t totalNumberOfSortedMMsYellow  = 0;
-  uint16_t totalNumberOfSortedMMsGreen   = 0;
-  uint16_t totalNumberOfSortedMMsBlue    = 0;
-  uint16_t totalNumberOfSortedMMsBrown   = 0;
+  uint16_t totalNumberOfSortedMMsRed = 0;
+  uint16_t totalNumberOfSortedMMsOrange = 0;
+  uint16_t totalNumberOfSortedMMsYellow = 0;
+  uint16_t totalNumberOfSortedMMsGreen = 0;
+  uint16_t totalNumberOfSortedMMsBlue = 0;
+  uint16_t totalNumberOfSortedMMsBrown = 0;
   uint16_t totalNumberOfSortedMMsUnknown = 0;
 
   // Print the introduction
@@ -1189,13 +1193,20 @@ void viewSortedMMs() {
   Serial.println();
 
   // Print the number of sorted M&M's stored in the EEPROM
-  Serial.print(F("   Red:     ")); Serial.println(EEPROM.get(eeAddressTotalNumberOfSortedMMsRed, totalNumberOfSortedMMsRed));
-  Serial.print(F("   Orange:  ")); Serial.println(EEPROM.get(eeAddressTotalNumberOfSortedMMsOrange, totalNumberOfSortedMMsOrange));
-  Serial.print(F("   Yellow:  ")); Serial.println(EEPROM.get(eeAddressTotalNumberOfSortedMMsYellow, totalNumberOfSortedMMsYellow));
-  Serial.print(F("   Green:   ")); Serial.println(EEPROM.get(eeAddressTotalNumberOfSortedMMsGreen, totalNumberOfSortedMMsGreen));
-  Serial.print(F("   Blue:    ")); Serial.println(EEPROM.get(eeAddressTotalNumberOfSortedMMsBlue, totalNumberOfSortedMMsBlue));
-  Serial.print(F("   Brown:   ")); Serial.println(EEPROM.get(eeAddressTotalNumberOfSortedMMsBrown, totalNumberOfSortedMMsBrown));
-  Serial.print(F("   Unknown: ")); Serial.println(EEPROM.get(eeAddressTotalNumberOfSortedMMsUnknown, totalNumberOfSortedMMsUnknown));
+  Serial.print(F("   Red:     "));
+  Serial.println(EEPROM.get(eeAddressTotalNumberOfSortedMMsRed, totalNumberOfSortedMMsRed));
+  Serial.print(F("   Orange:  "));
+  Serial.println(EEPROM.get(eeAddressTotalNumberOfSortedMMsOrange, totalNumberOfSortedMMsOrange));
+  Serial.print(F("   Yellow:  "));
+  Serial.println(EEPROM.get(eeAddressTotalNumberOfSortedMMsYellow, totalNumberOfSortedMMsYellow));
+  Serial.print(F("   Green:   "));
+  Serial.println(EEPROM.get(eeAddressTotalNumberOfSortedMMsGreen, totalNumberOfSortedMMsGreen));
+  Serial.print(F("   Blue:    "));
+  Serial.println(EEPROM.get(eeAddressTotalNumberOfSortedMMsBlue, totalNumberOfSortedMMsBlue));
+  Serial.print(F("   Brown:   "));
+  Serial.println(EEPROM.get(eeAddressTotalNumberOfSortedMMsBrown, totalNumberOfSortedMMsBrown));
+  Serial.print(F("   Unknown: "));
+  Serial.println(EEPROM.get(eeAddressTotalNumberOfSortedMMsUnknown, totalNumberOfSortedMMsUnknown));
   Serial.println();
 
   Serial.println(F("Please select an option..."));
@@ -1220,7 +1231,7 @@ void viewSortedMMs() {
       printSortingDataMenu();
       break;
     case '2':
-      break;   
+      break;
   }
 }
 
@@ -1262,7 +1273,7 @@ void confirmInitialiseEEPROM() {
       // Abort the initialisation process
       Serial.println(F("Initialisation aborted"));
       Serial.println();
-      break;   
+      break;
   }
 
   Serial.println(F("Please select an option..."));
@@ -1287,7 +1298,7 @@ void confirmInitialiseEEPROM() {
       printEEPROMMenu();
       break;
     case '2':
-      break;   
+      break;
   }
 }
 
@@ -1299,10 +1310,10 @@ void initialiseEEPROM() {
 
   // Initialise the EEPROM
   for (int i = 0; i < EEPROM.length(); i++) {
-    EEPROM.write(i,0);
+    EEPROM.write(i, 0);
 
     // Print the progress
-    if ( i == round(EEPROM.length() / 10 * 1)) {
+    if (i == round(EEPROM.length() / 10 * 1)) {
       Serial.println(F("   10%"));
     } else if (i == round(EEPROM.length() / 10 * 2)) {
       Serial.println(F("   20%"));
@@ -1361,7 +1372,7 @@ void confirmResetNumberOfSortedSmarties() {
       // Abort the reset process
       Serial.println(F("Reset aborted"));
       Serial.println();
-      break;   
+      break;
   }
 
   Serial.println(F("Please select an option..."));
@@ -1386,7 +1397,7 @@ void confirmResetNumberOfSortedSmarties() {
       printSortingDataMenu();
       break;
     case '2':
-      break;   
+      break;
   }
 }
 
@@ -1440,7 +1451,7 @@ void confirmResetNumberOfSortedMMs() {
       // Abort the reset process
       Serial.println(F("Reset aborted"));
       Serial.println();
-      break;   
+      break;
   }
 
   Serial.println(F("Please select an option..."));
@@ -1465,7 +1476,7 @@ void confirmResetNumberOfSortedMMs() {
       printSortingDataMenu();
       break;
     case '2':
-      break;   
+      break;
   }
 }
 
@@ -1489,11 +1500,10 @@ void resetNumberOfSortedMMs() {
 // A function for printing a divider between the different menus
 void printDivider() {
 
-  for (int i = 0; i < 72; i++ ) {
+  for (int i = 0; i < 72; i++) {
     Serial.print(F("-"));
   }
 
   Serial.println();
   Serial.println();
 }
-
