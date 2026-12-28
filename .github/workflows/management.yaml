@@ -4,7 +4,7 @@
 # Created by:   Pieter van den Berg
 # Created on:   22 December 2026
 #
-# A GitHub Actions workflow that uses the PlatformIO CLI to:
+# A GitHub Actions workflow that uses UV and the PlatformIO CLI to:
 #
 #    1. Build the management.cpp application
 #
@@ -38,14 +38,17 @@ jobs:
       - name: Checkout the Smartie Sorter repository
         uses: actions/checkout@v7
       
-      - name: Install Python
-        uses: actions/setup-python@v7
+      - name: Install and setup the UV environment
+        uses: astral-sh/setup-uv@v10.4.2
         with:
-          python-version-file: ".python-version"
-      
-      - name: Install PlatformIO
-        run: python -m pip install -r requirements/platformio.txt
-      
+          working-directory: build_environment
+          activate-environment: true
+          version: latest-known
+          require-checksums: true
+
+      - name: Install the build dependencies
+        run: uv sync --project build_environment --locked
+
       - name: Build the management.cpp application
-        run: pio run -e management
+        run: make compile-management
 
