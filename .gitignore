@@ -10,4 +10,6 @@
 # Ignore the PlatformIO folder
 .pio/
 
+# Ignore the PlatformIO Python virtual environment
+build_environment/.venv/
 
