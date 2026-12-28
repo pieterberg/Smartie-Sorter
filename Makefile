@@ -12,42 +12,42 @@ default:
 # Lint the smartie_sorter.cpp application
 .PHONY: check-smartie-sorter
 check:
-	pio check -e smartie_sorter
+	uv run --project build_environment --locked pio check -e smartie_sorter
 
 # Compile the smartie_sorter.cpp application
 .PHONY: compile-smartie-sorter
 compile:
-	pio run -e smartie_sorter
+	uv run --project build_environment --locked pio run -e smartie_sorter
 
 # Upload the smartie_sorter.cpp application to the Arduino Nano R4 board
 .PHONY: upload-smartie-sorter
 upload:
-	pio run -e smartie_sorter -t upload --upload-port ${port}
+	uv run --project build_environment --locked pio run -e smartie_sorter -t upload --upload-port ${port}
 
 # Delete the build folder for the smartie_sorter.cpp application
 .PHONY: clean-smartie-sorter
 clean:
-	pio run -e smartie_sorter -t clean
+	uv run --project build_environment --locked pio run -e smartie_sorter -t clean
 
 # Lint the management.cpp application
 .PHONY: check-management
 check-management:
-	pio check -e management
+	uv run --project build_environment --locked pio check -e management
 
 # Compile the management.cpp application
 .PHONY: compile-management
 compile-management:
-	pio run -e management
+	uv run --project build_environment --locked pio run -e management
 
 # Upload the management.cpp application to the Arduino Nano R4 board
 .PHONY: upload-management
 upload-management: 
-	pio run -e management -t upload --upload-port ${port}
+	uv run --project build_environment --locked pio run -e management -t upload --upload-port ${port}
 
 # Delete the build folder for the management.cpp application
 .PHONY: clean-management
 clean-management:
-	pio run -e management -t clean
+	uv run --project build_environment --locked pio run -e management -t clean
 
 # Use all of the C++ directories from the static_analysis environment for the Clang-Format commands
 clang_format_directories := smartie_sorter management configuration TCS3200_colour_sensor
@@ -55,10 +55,10 @@ clang_format_directories := smartie_sorter management configuration TCS3200_colo
 # Check the formatting of the C++ codebase using Clang-Format
 .PHONY: check-formatting 
 check-formatting:
-	find $(clang_format_directories) -type f -a \( -name "*.cpp" -o -name "*.h" \) -exec clang-format --dry-run --Werror {} +
+	find $(clang_format_directories) -type f -a \( -name "*.cpp" -o -name "*.h" \) -exec uv run --project build_environment --locked clang-format --dry-run --Werror {} +
 
 # Fix the formatting of the C++ codebase using Clang-Format
 .PHONY: fix-formatting
 fix-formatting:
-	find $(clang_format_directories) -type f -a \( -name "*.cpp" -o -name "*.h" \) -exec clang-format -i {} +
+	find $(clang_format_directories) -type f -a \( -name "*.cpp" -o -name "*.h" \) -exec uv run --project build_environment --locked clang-format -i {} +
 
