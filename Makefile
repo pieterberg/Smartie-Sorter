@@ -14,42 +14,42 @@ default:
 ports:
 	uv run --project build_environment --locked pio device list
 
-# Lint the smartie_sorter.cpp application
+# Lint the smartie_sorter firmware
 .PHONY: check-smartie-sorter
 check:
 	uv run --project build_environment --locked pio check -e smartie_sorter
 
-# Compile the smartie_sorter.cpp application
+# Compile the smartie_sorter firmware
 .PHONY: compile-smartie-sorter
 compile-smartie-sorter:
 	uv run --project build_environment --locked pio run -e smartie_sorter
 
-# Upload the smartie_sorter.cpp application to the Arduino Nano R4 board
+# Upload the smartie_sorter firmware to the Arduino Nano R4 board
 .PHONY: upload-smartie-sorter
 upload-smartie-sorter:
 	uv run --project build_environment --locked pio run -e smartie_sorter -t upload --upload-port ${port}
 
-# Delete the build folder for the smartie_sorter.cpp application
+# Delete the build folder for the smartie_sorter firmware
 .PHONY: clean-smartie-sorter
 clean:
 	uv run --project build_environment --locked pio run -e smartie_sorter -t clean
 
-# Lint the management.cpp application
+# Lint the management firmware
 .PHONY: check-management
 check-management:
 	uv run --project build_environment --locked pio check -e management
 
-# Compile the management.cpp application
+# Compile the management firmware
 .PHONY: compile-management
 compile-management:
 	uv run --project build_environment --locked pio run -e management
 
-# Upload the management.cpp application to the Arduino Nano R4 board
+# Upload the management firmware to the Arduino Nano R4 board
 .PHONY: upload-management
 upload-management: 
 	uv run --project build_environment --locked pio run -e management -t upload --upload-port ${port}
 
-# Delete the build folder for the management.cpp application
+# Delete the build folder for the management firmware
 .PHONY: clean-management
 clean-management:
 	uv run --project build_environment --locked pio run -e management -t clean

@@ -4,7 +4,7 @@
 // Created by:   Pieter van den Berg
 // Created on:   14 July 2025
 //
-// A PlatformIO application for managing the Smartie Sorter 3000
+// The PlatformIO firmware for managing the Smartie Sorter 3000
 //
 // Includes the following functions:
 //

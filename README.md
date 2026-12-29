@@ -4,11 +4,11 @@
 
 PlatformIO project for sorting Smarties and M&M's based on their colour using an Arduino Nano R4 microcontroller and a TCS3200 colour sensor built into a mini arcade game enclosure.
 
-## PlatformIO Applications
+## PlatformIO Firmware
 
-- The [smartie_sorter](smartie_sorter/smartie_sorter.cpp) application contains the main logic for the Smartie Sorter 3000. First, the application initialises the Smartie Sorter 3000 after the power is switched on. The user interaction is handled by reading the button presses and providing feedback to the user through flashing the built-in LED lights. The RGB spectra of the Smarties and M&M chocolates are measured and their colours are determined using the trained colour-detection classifiers. The chocolates are then sorted using the servo motors by reading the calibrated servo-motor positions stored in the EEPROM. Finally, the total number of sorted chocolates is updated and stored in the EEPROM.
+- The [smartie_sorter](smartie_sorter/smartie_sorter.cpp) firmware contains the main logic for the Smartie Sorter 3000. First, the firmware initialises the Smartie Sorter 3000 after the power is switched on. The user interaction is handled by reading the button presses and providing feedback to the user through flashing the built-in LED lights. The RGB spectra of the Smarties and M&M chocolates are measured and their colours are determined using the trained colour-detection classifiers. The chocolates are then sorted using the servo motors by reading the calibrated servo-motor positions stored in the EEPROM. Finally, the total number of sorted chocolates is updated and stored in the EEPROM.
 
-- The [management](management/management.cpp) aplication provides the required utilities to manage the Smartie Sorter 3000. The application contains code to initialise the EEPROM addresses of new Arduino boards. Next, an interface for calibrating the servo motors is provided. The management tool can then be used to generate training datasets of the RGB spectra of the Smarties and M&M chocolates in order to train the colour-detection classifiers. Finally, the option is available to view the total number of sorted Smarties and M&M chocolates. These utilities can be accessed through a 9600 Baud serial channel.
+- The [management](management/management.cpp) firmware provides the required utilities to manage the Smartie Sorter 3000. The firmware contains code to initialise the EEPROM addresses of new Arduino boards. Next, an interface for calibrating the servo motors is provided. The management tool can then be used to generate training datasets of the RGB spectra of the Smarties and M&M chocolates in order to train the colour-detection classifiers. Finally, the option is available to view the total number of sorted Smarties and M&M chocolates. These utilities can be accessed through a 9600 Baud serial channel.
 
 ## Makefile
 

@@ -6,7 +6,7 @@
 #
 # A GitHub Actions workflow that uses UV and the PlatformIO CLI to:
 #
-#    1. Build the management.cpp application
+#    1. Build the management firmware
 #
 
 name: Management
@@ -31,7 +31,7 @@ permissions:
 
 jobs:
   compile:
-    name: Build the management.cpp application
+    name: Build the management firmware
     runs-on: ubuntu-latest
 
     steps:
@@ -49,6 +49,6 @@ jobs:
       - name: Install the build dependencies
         run: uv sync --project build_environment --locked
 
-      - name: Build the management.cpp application
+      - name: Build the management firmware
         run: make compile-management
 
