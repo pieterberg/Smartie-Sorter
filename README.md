@@ -12,15 +12,15 @@ PlatformIO project for sorting Smarties and M&M's based on their colour using an
 
 ## Makefile
 
-A Makefile is provided that can be used to compile and upload the PlatformIO applications using the PlatformIO CLI. The make commands should all be run from the project's root directory.
+A Makefile is provided that can be used to compile and upload the PlatformIO firmware using uv and the PlatformIO CLI. The make commands should all be run from the project's root directory.
 
-The upload command can be used to compile and upload the smartie_sorter.cpp application to the Arduino Nano R4 board. Replace the `port` parameter with the relevant port of the Arduino Nano R4 board. The ports of the attached Arduino boards can be viewed by running `pio device list` in the terminal.
+The upload-smartie-sorter command can be used to compile and upload the smartie_sorter firmware to the Arduino Nano R4 board. Replace the `port` parameter with the relevant port of the Arduino Nano R4 board. The ports of the attached Arduino boards can be viewed by running `make ports` in the terminal.
 
 ```shell
 make upload-smartie-sorter port=COM7
 ```
 
-The upload-management command can be used to compile and upload the management.cpp application to the Arduino Nano R4 board. Once again replace the `port` parameter with the relevant port of the Arduino Nano R4 board.
+The upload-management command can be used to compile and upload the management firmware to the Arduino Nano R4 board. Once again replace the `port` parameter with the relevant port of the Arduino Nano R4 board.
 
 ```shell
 make upload-management port=COM7

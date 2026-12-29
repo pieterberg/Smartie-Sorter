@@ -9,6 +9,11 @@
 default: 
 	upload-smartie-sorter
 
+# View the ports of the attached Arduino boards
+.PHONY: ports
+ports:
+	uv run --project build_environment --locked pio device list
+
 # Lint the smartie_sorter.cpp application
 .PHONY: check-smartie-sorter
 check:
@@ -16,12 +21,12 @@ check:
 
 # Compile the smartie_sorter.cpp application
 .PHONY: compile-smartie-sorter
-compile:
+compile-smartie-sorter:
 	uv run --project build_environment --locked pio run -e smartie_sorter
 
 # Upload the smartie_sorter.cpp application to the Arduino Nano R4 board
 .PHONY: upload-smartie-sorter
-upload:
+upload-smartie-sorter:
 	uv run --project build_environment --locked pio run -e smartie_sorter -t upload --upload-port ${port}
 
 # Delete the build folder for the smartie_sorter.cpp application
