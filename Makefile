@@ -14,22 +14,22 @@ default:
 ports:
 	uv run --project build_environment --locked pio device list
 
-# Lint the smartie_sorter firmware
+# Lint the smartie sorter firmware
 .PHONY: check-smartie-sorter
 check:
 	uv run --project build_environment --locked pio check -e smartie_sorter
 
-# Compile the smartie_sorter firmware
+# Compile the smartie sorter firmware
 .PHONY: compile-smartie-sorter
 compile-smartie-sorter:
 	uv run --project build_environment --locked pio run -e smartie_sorter
 
-# Upload the smartie_sorter firmware to the Arduino Nano R4 board
+# Upload the smartie sorter firmware to the Arduino Nano R4 board
 .PHONY: upload-smartie-sorter
 upload-smartie-sorter:
 	uv run --project build_environment --locked pio run -e smartie_sorter -t upload --upload-port ${port}
 
-# Delete the build folder for the smartie_sorter firmware
+# Delete the build folder for the smartie sorter firmware
 .PHONY: clean-smartie-sorter
 clean:
 	uv run --project build_environment --locked pio run -e smartie_sorter -t clean

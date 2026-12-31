@@ -6,7 +6,7 @@
 
 [project]
 name = "build-environment"
-description = "The PlatformIO Python virtual environment for building the smartie_sorter and management firmware"
+description = "The PlatformIO Python virtual environment for building the smartie sorter and management firmware"
 version = "0.1.0"
 requires-python = ">=3.15"
 
