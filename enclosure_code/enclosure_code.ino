@@ -85,8 +85,8 @@ void setup() {
   digitalWrite(LED_TRANSISTOR_PIN, HIGH);
 
   // Read the operating modes from the EEPROM
-  chocolate_mode = (CHOCOLATE_MODE)EEPROM.read(eeAddressChocolateMode);
-  sorting_mode   = (SORTING_MODE)EEPROM.read(eeAddressSortingMode);
+  chocolate_mode = (CHOCOLATE_MODE)EEPROM.read(EE_ADDR_CHOCOLATE_MODE);
+  sorting_mode   = (SORTING_MODE)EEPROM.read(EE_ADDR_SORTING_MODE);
 
   // Flash the built-in LEDs 2 times to indicate that the setup is complete
   delay(1000);
@@ -283,28 +283,28 @@ void evaluateCombinations() {
 
     case 25:
       chocolate_mode = SMARTIES;
-      EEPROM.write(eeAddressChocolateMode, chocolate_mode);
+      EEPROM.write(EE_ADDR_CHOCOLATE_MODE, chocolate_mode);
       // Flash the built-in LEDs 4 times to indicate that the CHOCOLATE_MODE state has now been set to SMARTIES
       flashLEDs(4);
       break;
 
     case 34:
       chocolate_mode = M_AND_M_S;
-      EEPROM.write(eeAddressChocolateMode, chocolate_mode);
+      EEPROM.write(EE_ADDR_CHOCOLATE_MODE, chocolate_mode);
       // Flash the built-in LEDs 5 times to indicate that the CHOCOLATE_MODE state has now been set to M_AND_M_S
       flashLEDs(5);
       break;
 
     case 52:
       sorting_mode = UNCOLLATED;
-      EEPROM.write(eeAddressSortingMode, sorting_mode);
+      EEPROM.write(EE_ADDR_SORTING_MODE, sorting_mode);
       // Flash the built-in LEDs 6 times to indicate that the SORTING_MODE state has now been set to UNCOLLATED
       flashLEDs(6);
       break;
 
     case 43:
       sorting_mode = COLLATED;
-      EEPROM.write(eeAddressSortingMode, sorting_mode);
+      EEPROM.write(EE_ADDR_SORTING_MODE, sorting_mode);
       // Flash the built-in LEDs 7 times to indicate that the SORTING_MODE state has now been set to COLLATED
       flashLEDs(7);
       break;

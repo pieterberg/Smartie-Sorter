@@ -233,9 +233,9 @@ void printSmartieArmServoCalibrationMenu() {
   CALIBRATION_STATE smartieArmServoStop1CalibrationState;
   CALIBRATION_STATE smartieArmServoStop2CalibrationState;
   CALIBRATION_STATE smartieArmServoStop3CalibrationState;
-  EEPROM.get(eeAddressSmartieArmServoStop1CalibrationState, smartieArmServoStop1CalibrationState);
-  EEPROM.get(eeAddressSmartieArmServoStop2CalibrationState, smartieArmServoStop2CalibrationState);
-  EEPROM.get(eeAddressSmartieArmServoStop3CalibrationState, smartieArmServoStop3CalibrationState);
+  EEPROM.get(EE_ADDR_SMARTIE_ARM_SERVO_STOP_1_CALIBRATION_STATE, smartieArmServoStop1CalibrationState);
+  EEPROM.get(EE_ADDR_SMARTIE_ARM_SERVO_STOP_2_CALIBRATION_STATE, smartieArmServoStop2CalibrationState);
+  EEPROM.get(EE_ADDR_SMARTIE_ARM_SERVO_STOP_3_CALIBRATION_STATE, smartieArmServoStop3CalibrationState);
 
   // Append the calibration state of each stop to the menu options
   String smartieArmServoStop1CalibrationStateMessage = "";
@@ -352,9 +352,9 @@ void resetSmartieArmServoCalibrationStates() {
       break;
     case '2':
       // Reset the calibration states of the three Smartie Arm Servo stops
-      EEPROM.put(eeAddressSmartieArmServoStop1CalibrationState, OUT_OF_DATE);
-      EEPROM.put(eeAddressSmartieArmServoStop2CalibrationState, OUT_OF_DATE);
-      EEPROM.put(eeAddressSmartieArmServoStop3CalibrationState, OUT_OF_DATE);
+      EEPROM.put(EE_ADDR_SMARTIE_ARM_SERVO_STOP_1_CALIBRATION_STATE, OUT_OF_DATE);
+      EEPROM.put(EE_ADDR_SMARTIE_ARM_SERVO_STOP_2_CALIBRATION_STATE, OUT_OF_DATE);
+      EEPROM.put(EE_ADDR_SMARTIE_ARM_SERVO_STOP_3_CALIBRATION_STATE, OUT_OF_DATE);
 
       // Print a confirmation message
       Serial.println(F("The calibration states of the three Smartie Arm Servo stops have been reset"));
@@ -425,8 +425,8 @@ void calibrateSmartieArmServoStop1() {
       case '6':
         // Save the calibrated position in the EEPROM
         smartieArmServo.detach();
-        EEPROM.put(eeAddressSmartieArmServoStop1, current_position);
-        EEPROM.put(eeAddressSmartieArmServoStop1CalibrationState, CALIBRATED);
+        EEPROM.put(EE_ADDR_SMARTIE_ARM_SERVO_STOP_1, current_position);
+        EEPROM.put(EE_ADDR_SMARTIE_ARM_SERVO_STOP_1_CALIBRATION_STATE, CALIBRATED);
         Serial.println(F("Calibration successful"));
         Serial.println();
         break;
@@ -448,7 +448,7 @@ void calibrateSmartieArmServoStop2() {
 
   // Initialise the Smartie Arm Servo to the 1st stop
   uint16_t current_position;
-  EEPROM.get(eeAddressSmartieArmServoStop1, current_position);
+  EEPROM.get(EE_ADDR_SMARTIE_ARM_SERVO_STOP_1, current_position);
   smartieArmServo.attach(SMARTIE_ARM_SERVO_PIN);
   smartieArmServo.writeMicroseconds(current_position);
 
@@ -507,8 +507,8 @@ void calibrateSmartieArmServoStop2() {
       case '8':
         // Save the calibrated position in the EEPROM
         smartieArmServo.detach();
-        EEPROM.put(eeAddressSmartieArmServoStop2, current_position);
-        EEPROM.put(eeAddressSmartieArmServoStop2CalibrationState, CALIBRATED);
+        EEPROM.put(EE_ADDR_SMARTIE_ARM_SERVO_STOP_2, current_position);
+        EEPROM.put(EE_ADDR_SMARTIE_ARM_SERVO_STOP_2_CALIBRATION_STATE, CALIBRATED);
         Serial.println(F("Calibration successful"));
         Serial.println();
         break;
@@ -530,7 +530,7 @@ void calibrateSmartieArmServoStop3() {
 
   // Initialise the Smartie Arm Servo to the 1st stop
   uint16_t current_position;
-  EEPROM.get(eeAddressSmartieArmServoStop1, current_position);
+  EEPROM.get(EE_ADDR_SMARTIE_ARM_SERVO_STOP_1, current_position);
   smartieArmServo.attach(SMARTIE_ARM_SERVO_PIN);
   smartieArmServo.writeMicroseconds(current_position);
 
@@ -589,8 +589,8 @@ void calibrateSmartieArmServoStop3() {
       case '8':
         // Save the calibrated position in the EEPROM
         smartieArmServo.detach();
-        EEPROM.put(eeAddressSmartieArmServoStop3, current_position);
-        EEPROM.put(eeAddressSmartieArmServoStop3CalibrationState, CALIBRATED);
+        EEPROM.put(EE_ADDR_SMARTIE_ARM_SERVO_STOP_3, current_position);
+        EEPROM.put(EE_ADDR_SMARTIE_ARM_SERVO_STOP_3_CALIBRATION_STATE, CALIBRATED);
         Serial.println(F("Calibration successful"));
         Serial.println();
         break;
@@ -612,7 +612,7 @@ void canViewSmartieArmServoStop1() {
 
   // Read in the calibration state of the 1st Smartie Arm Servo stop
   CALIBRATION_STATE smartieArmServoStop1CalibrationState;
-  EEPROM.get(eeAddressSmartieArmServoStop1CalibrationState, smartieArmServoStop1CalibrationState);
+  EEPROM.get(EE_ADDR_SMARTIE_ARM_SERVO_STOP_1_CALIBRATION_STATE, smartieArmServoStop1CalibrationState);
 
   if (smartieArmServoStop1CalibrationState == CALIBRATED) {
     viewSmartieArmServoStop1();
@@ -646,7 +646,7 @@ void canViewSmartieArmServoStop2() {
 
   // Read in the calibration state of the 2nd Smartie Arm Servo stop
   CALIBRATION_STATE smartieArmServoStop2CalibrationState;
-  EEPROM.get(eeAddressSmartieArmServoStop2CalibrationState, smartieArmServoStop2CalibrationState);
+  EEPROM.get(EE_ADDR_SMARTIE_ARM_SERVO_STOP_2_CALIBRATION_STATE, smartieArmServoStop2CalibrationState);
 
   if (smartieArmServoStop2CalibrationState == CALIBRATED) {
     viewSmartieArmServoStop2();
@@ -680,7 +680,7 @@ void canViewSmartieArmServoStop3() {
 
   // Read in the calibration state of the 3rd Smartie Arm Servo stop
   CALIBRATION_STATE smartieArmServoStop3CalibrationState;
-  EEPROM.get(eeAddressSmartieArmServoStop3CalibrationState, smartieArmServoStop3CalibrationState);
+  EEPROM.get(EE_ADDR_SMARTIE_ARM_SERVO_STOP_3_CALIBRATION_STATE, smartieArmServoStop3CalibrationState);
 
   if (smartieArmServoStop3CalibrationState == CALIBRATED) {
     viewSmartieArmServoStop3();
@@ -718,7 +718,7 @@ void viewSmartieArmServoStop1() {
 
   // View the calibrated 1st stop of the Smartie Arm Servo
   uint16_t current_position;
-  EEPROM.get(eeAddressSmartieArmServoStop1, current_position);
+  EEPROM.get(EE_ADDR_SMARTIE_ARM_SERVO_STOP_1, current_position);
   smartieArmServo.attach(SMARTIE_ARM_SERVO_PIN);
   smartieArmServo.writeMicroseconds(current_position);
 
@@ -753,7 +753,7 @@ void viewSmartieArmServoStop2() {
 
   // View the calibrated 2nd stop of the Smartie Arm Servo
   uint16_t current_position;
-  EEPROM.get(eeAddressSmartieArmServoStop2, current_position);
+  EEPROM.get(EE_ADDR_SMARTIE_ARM_SERVO_STOP_2, current_position);
   smartieArmServo.attach(SMARTIE_ARM_SERVO_PIN);
   smartieArmServo.writeMicroseconds(current_position);
 
@@ -788,7 +788,7 @@ void viewSmartieArmServoStop3() {
 
   // View the calibrated 3rd stop of the Smartie Arm Servo
   uint16_t current_position;
-  EEPROM.get(eeAddressSmartieArmServoStop3, current_position);
+  EEPROM.get(EE_ADDR_SMARTIE_ARM_SERVO_STOP_3, current_position);
   smartieArmServo.attach(SMARTIE_ARM_SERVO_PIN);
   smartieArmServo.writeMicroseconds(current_position);
 
@@ -820,8 +820,8 @@ void printSmartieHopperServoCalibrationMenu() {
   // Read in the calibration states of the two Smartie Hopper Servo stops
   CALIBRATION_STATE smartieHopperServoStop1CalibrationState;
   CALIBRATION_STATE smartieHopperServoStop2CalibrationState;
-  EEPROM.get(eeAddressSmartieHopperServoStop1CalibrationState, smartieHopperServoStop1CalibrationState);
-  EEPROM.get(eeAddressSmartieHopperServoStop2CalibrationState, smartieHopperServoStop2CalibrationState);
+  EEPROM.get(EE_ADDR_SMARTIE_HOPPER_SERVO_STOP_1_CALIBRATION_STATE, smartieHopperServoStop1CalibrationState);
+  EEPROM.get(EE_ADDR_SMARTIE_HOPPER_SERVO_STOP_2_CALIBRATION_STATE, smartieHopperServoStop2CalibrationState);
 
   // Append the calibration state of each stop to the menu options
   String smartieHopperServoStop1CalibrationStateMessage = "";
@@ -938,8 +938,8 @@ void calibrateSmartieHopperServoStop1() {
       case '6':
         // Save the calibrated position in the EEPROM
         smartieHopperServo.detach();
-        EEPROM.put(eeAddressSmartieHopperServoStop1, current_position);
-        EEPROM.put(eeAddressSmartieHopperServoStop1CalibrationState, CALIBRATED);
+        EEPROM.put(EE_ADDR_SMARTIE_HOPPER_SERVO_STOP_1, current_position);
+        EEPROM.put(EE_ADDR_SMARTIE_HOPPER_SERVO_STOP_1_CALIBRATION_STATE, CALIBRATED);
         Serial.println(F("Calibration successful"));
         Serial.println();
         break;
@@ -961,7 +961,7 @@ void calibrateSmartieHopperServoStop2() {
 
   // Initialise the Smartie Hopper Servo to the 1st stop
   uint16_t current_position;
-  EEPROM.get(eeAddressSmartieHopperServoStop1, current_position);
+  EEPROM.get(EE_ADDR_SMARTIE_HOPPER_SERVO_STOP_1, current_position);
   smartieHopperServo.attach(SMARTIE_HOPPER_SERVO_PIN);
   smartieHopperServo.writeMicroseconds(current_position);
 
@@ -1020,8 +1020,8 @@ void calibrateSmartieHopperServoStop2() {
       case '8':
         // Save the calibrated position in the EEPROM
         smartieHopperServo.detach();
-        EEPROM.put(eeAddressSmartieHopperServoStop2, current_position);
-        EEPROM.put(eeAddressSmartieHopperServoStop2CalibrationState, CALIBRATED);
+        EEPROM.put(EE_ADDR_SMARTIE_HOPPER_SERVO_STOP_2, current_position);
+        EEPROM.put(EE_ADDR_SMARTIE_HOPPER_SERVO_STOP_2_CALIBRATION_STATE, CALIBRATED);
         Serial.println(F("Calibration successful"));
         Serial.println();
         break;
@@ -1047,7 +1047,7 @@ void viewSmartieHopperServoStop1() {
 
   // View the calibrated 1st stop of the Smartie Hopper Servo
   uint16_t current_position;
-  EEPROM.get(eeAddressSmartieHopperServoStop1, current_position);
+  EEPROM.get(EE_ADDR_SMARTIE_HOPPER_SERVO_STOP_1, current_position);
   smartieHopperServo.attach(SMARTIE_HOPPER_SERVO_PIN);
   smartieHopperServo.writeMicroseconds(current_position);
 
@@ -1082,7 +1082,7 @@ void viewSmartieHopperServoStop2() {
 
   // View the calibrated 2nd stop of the Smartie Hopper Servo
   uint16_t current_position;
-  EEPROM.get(eeAddressSmartieHopperServoStop2, current_position);
+  EEPROM.get(EE_ADDR_SMARTIE_HOPPER_SERVO_STOP_2, current_position);
   smartieHopperServo.attach(SMARTIE_HOPPER_SERVO_PIN);
   smartieHopperServo.writeMicroseconds(current_position);
 
@@ -1128,23 +1128,23 @@ void viewSortedSmarties() {
 
   // Print the number of sorted Smarties stored in the EEPROM
   Serial.print(F("   Red:     "));
-  Serial.println(EEPROM.get(eeAddressTotalNumberOfSortedSmartiesRed, totalNumberOfSortedSmartiesRed));
+  Serial.println(EEPROM.get(EE_ADDR_TOTAL_NUMBER_SORTED_SMARTIES_RED, totalNumberOfSortedSmartiesRed));
   Serial.print(F("   Orange:  "));
-  Serial.println(EEPROM.get(eeAddressTotalNumberOfSortedSmartiesOrange, totalNumberOfSortedSmartiesOrange));
+  Serial.println(EEPROM.get(EE_ADDR_TOTAL_NUMBER_SORTED_SMARTIES_ORANGE, totalNumberOfSortedSmartiesOrange));
   Serial.print(F("   Yellow:  "));
-  Serial.println(EEPROM.get(eeAddressTotalNumberOfSortedSmartiesYellow, totalNumberOfSortedSmartiesYellow));
+  Serial.println(EEPROM.get(EE_ADDR_TOTAL_NUMBER_SORTED_SMARTIES_YELLOW, totalNumberOfSortedSmartiesYellow));
   Serial.print(F("   Green:   "));
-  Serial.println(EEPROM.get(eeAddressTotalNumberOfSortedSmartiesGreen, totalNumberOfSortedSmartiesGreen));
+  Serial.println(EEPROM.get(EE_ADDR_TOTAL_NUMBER_SORTED_SMARTIES_GREEN, totalNumberOfSortedSmartiesGreen));
   Serial.print(F("   Blue:    "));
-  Serial.println(EEPROM.get(eeAddressTotalNumberOfSortedSmartiesBlue, totalNumberOfSortedSmartiesBlue));
+  Serial.println(EEPROM.get(EE_ADDR_TOTAL_NUMBER_SORTED_SMARTIES_BLUE, totalNumberOfSortedSmartiesBlue));
   Serial.print(F("   Mauve:   "));
-  Serial.println(EEPROM.get(eeAddressTotalNumberOfSortedSmartiesMauve, totalNumberOfSortedSmartiesMauve));
+  Serial.println(EEPROM.get(EE_ADDR_TOTAL_NUMBER_SORTED_SMARTIES_MAUVE, totalNumberOfSortedSmartiesMauve));
   Serial.print(F("   Pink:    "));
-  Serial.println(EEPROM.get(eeAddressTotalNumberOfSortedSmartiesPink, totalNumberOfSortedSmartiesPink));
+  Serial.println(EEPROM.get(EE_ADDR_TOTAL_NUMBER_SORTED_SMARTIES_PINK, totalNumberOfSortedSmartiesPink));
   Serial.print(F("   Brown:   "));
-  Serial.println(EEPROM.get(eeAddressTotalNumberOfSortedSmartiesBrown, totalNumberOfSortedSmartiesBrown));
+  Serial.println(EEPROM.get(EE_ADDR_TOTAL_NUMBER_SORTED_SMARTIES_BROWN, totalNumberOfSortedSmartiesBrown));
   Serial.print(F("   Unknown: "));
-  Serial.println(EEPROM.get(eeAddressTotalNumberOfSortedSmartiesUnknown, totalNumberOfSortedSmartiesUnknown));
+  Serial.println(EEPROM.get(EE_ADDR_TOTAL_NUMBER_SORTED_SMARTIES_UNKNOWN, totalNumberOfSortedSmartiesUnknown));
   Serial.println();
 
   Serial.println(F("Please select an option..."));
@@ -1194,19 +1194,19 @@ void viewSortedMMs() {
 
   // Print the number of sorted M&M's stored in the EEPROM
   Serial.print(F("   Red:     "));
-  Serial.println(EEPROM.get(eeAddressTotalNumberOfSortedMMsRed, totalNumberOfSortedMMsRed));
+  Serial.println(EEPROM.get(EE_ADDR_TOTAL_NUMBER_SORTED_MMS_RED, totalNumberOfSortedMMsRed));
   Serial.print(F("   Orange:  "));
-  Serial.println(EEPROM.get(eeAddressTotalNumberOfSortedMMsOrange, totalNumberOfSortedMMsOrange));
+  Serial.println(EEPROM.get(EE_ADDR_TOTAL_NUMBER_SORTED_MMS_ORANGE, totalNumberOfSortedMMsOrange));
   Serial.print(F("   Yellow:  "));
-  Serial.println(EEPROM.get(eeAddressTotalNumberOfSortedMMsYellow, totalNumberOfSortedMMsYellow));
+  Serial.println(EEPROM.get(EE_ADDR_TOTAL_NUMBER_SORTED_MMS_YELLOW, totalNumberOfSortedMMsYellow));
   Serial.print(F("   Green:   "));
-  Serial.println(EEPROM.get(eeAddressTotalNumberOfSortedMMsGreen, totalNumberOfSortedMMsGreen));
+  Serial.println(EEPROM.get(EE_ADDR_TOTAL_NUMBER_SORTED_MMS_GREEN, totalNumberOfSortedMMsGreen));
   Serial.print(F("   Blue:    "));
-  Serial.println(EEPROM.get(eeAddressTotalNumberOfSortedMMsBlue, totalNumberOfSortedMMsBlue));
+  Serial.println(EEPROM.get(EE_ADDR_TOTAL_NUMBER_SORTED_MMS_BLUE, totalNumberOfSortedMMsBlue));
   Serial.print(F("   Brown:   "));
-  Serial.println(EEPROM.get(eeAddressTotalNumberOfSortedMMsBrown, totalNumberOfSortedMMsBrown));
+  Serial.println(EEPROM.get(EE_ADDR_TOTAL_NUMBER_SORTED_MMS_BROWN, totalNumberOfSortedMMsBrown));
   Serial.print(F("   Unknown: "));
-  Serial.println(EEPROM.get(eeAddressTotalNumberOfSortedMMsUnknown, totalNumberOfSortedMMsUnknown));
+  Serial.println(EEPROM.get(EE_ADDR_TOTAL_NUMBER_SORTED_MMS_UNKNOWN, totalNumberOfSortedMMsUnknown));
   Serial.println();
 
   Serial.println(F("Please select an option..."));
@@ -1405,15 +1405,15 @@ void confirmResetNumberOfSortedSmarties() {
 void resetNumberOfSortedSmarties() {
 
   // Reset the number of sorted Smarties stored in the EEPROM
-  EEPROM.put(eeAddressTotalNumberOfSortedSmartiesRed, 0);
-  EEPROM.put(eeAddressTotalNumberOfSortedSmartiesOrange, 0);
-  EEPROM.put(eeAddressTotalNumberOfSortedSmartiesYellow, 0);
-  EEPROM.put(eeAddressTotalNumberOfSortedSmartiesGreen, 0);
-  EEPROM.put(eeAddressTotalNumberOfSortedSmartiesBlue, 0);
-  EEPROM.put(eeAddressTotalNumberOfSortedSmartiesMauve, 0);
-  EEPROM.put(eeAddressTotalNumberOfSortedSmartiesPink, 0);
-  EEPROM.put(eeAddressTotalNumberOfSortedSmartiesBrown, 0);
-  EEPROM.put(eeAddressTotalNumberOfSortedSmartiesUnknown, 0);
+  EEPROM.put(EE_ADDR_TOTAL_NUMBER_SORTED_SMARTIES_RED, 0);
+  EEPROM.put(EE_ADDR_TOTAL_NUMBER_SORTED_SMARTIES_ORANGE, 0);
+  EEPROM.put(EE_ADDR_TOTAL_NUMBER_SORTED_SMARTIES_YELLOW, 0);
+  EEPROM.put(EE_ADDR_TOTAL_NUMBER_SORTED_SMARTIES_GREEN, 0);
+  EEPROM.put(EE_ADDR_TOTAL_NUMBER_SORTED_SMARTIES_BLUE, 0);
+  EEPROM.put(EE_ADDR_TOTAL_NUMBER_SORTED_SMARTIES_MAUVE, 0);
+  EEPROM.put(EE_ADDR_TOTAL_NUMBER_SORTED_SMARTIES_PINK, 0);
+  EEPROM.put(EE_ADDR_TOTAL_NUMBER_SORTED_SMARTIES_BROWN, 0);
+  EEPROM.put(EE_ADDR_TOTAL_NUMBER_SORTED_SMARTIES_UNKNOWN, 0);
 
   // Print the completion message
   Serial.println(F("Reset complete"));
@@ -1484,13 +1484,13 @@ void confirmResetNumberOfSortedMMs() {
 void resetNumberOfSortedMMs() {
 
   // Reset the number of sorted M&M's stored in the EEPROM
-  EEPROM.put(eeAddressTotalNumberOfSortedMMsRed, 0);
-  EEPROM.put(eeAddressTotalNumberOfSortedMMsOrange, 0);
-  EEPROM.put(eeAddressTotalNumberOfSortedMMsYellow, 0);
-  EEPROM.put(eeAddressTotalNumberOfSortedMMsGreen, 0);
-  EEPROM.put(eeAddressTotalNumberOfSortedMMsBlue, 0);
-  EEPROM.put(eeAddressTotalNumberOfSortedMMsBrown, 0);
-  EEPROM.put(eeAddressTotalNumberOfSortedMMsUnknown, 0);
+  EEPROM.put(EE_ADDR_TOTAL_NUMBER_SORTED_MMS_RED, 0);
+  EEPROM.put(EE_ADDR_TOTAL_NUMBER_SORTED_MMS_ORANGE, 0);
+  EEPROM.put(EE_ADDR_TOTAL_NUMBER_SORTED_MMS_YELLOW, 0);
+  EEPROM.put(EE_ADDR_TOTAL_NUMBER_SORTED_MMS_GREEN, 0);
+  EEPROM.put(EE_ADDR_TOTAL_NUMBER_SORTED_MMS_BLUE, 0);
+  EEPROM.put(EE_ADDR_TOTAL_NUMBER_SORTED_MMS_BROWN, 0);
+  EEPROM.put(EE_ADDR_TOTAL_NUMBER_SORTED_MMS_UNKNOWN, 0);
 
   // Print the completion message
   Serial.println(F("Reset complete"));
