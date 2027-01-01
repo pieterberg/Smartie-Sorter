@@ -30,7 +30,7 @@ permissions:
   contents: read
 
 jobs:
-  compile:
+  build:
     name: Build the smartie sorter firmware
     runs-on: ubuntu-latest
 
@@ -50,5 +50,5 @@ jobs:
         run: uv sync --project build_environment --locked
 
       - name: Build the smartie sorter firmware
-        run: make compile-smartie-sorter
+        run: make build-smartie-sorter
 

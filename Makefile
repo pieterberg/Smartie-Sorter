@@ -19,9 +19,9 @@ ports:
 check:
 	uv run --project build_environment --locked pio check -e smartie_sorter
 
-# Compile the smartie sorter firmware
-.PHONY: compile-smartie-sorter
-compile-smartie-sorter:
+# Build the smartie sorter firmware
+.PHONY: build-smartie-sorter
+build-smartie-sorter:
 	uv run --project build_environment --locked pio run -e smartie_sorter
 
 # Upload the smartie sorter firmware to the Arduino Nano R4 board
@@ -39,9 +39,9 @@ clean:
 check-management:
 	uv run --project build_environment --locked pio check -e management
 
-# Compile the management firmware
-.PHONY: compile-management
-compile-management:
+# Build the management firmware
+.PHONY: build-management
+build-management:
 	uv run --project build_environment --locked pio run -e management
 
 # Upload the management firmware to the Arduino Nano R4 board
