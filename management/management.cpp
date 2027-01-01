@@ -40,8 +40,8 @@ Servo smartieHopperServo;
 void setup() {
 
   // Turn on the LED lights
-  pinMode(LEDTransistorPin, OUTPUT);
-  digitalWrite(LEDTransistorPin, HIGH);
+  pinMode(LED_TRANSISTOR_PIN, OUTPUT);
+  digitalWrite(LED_TRANSISTOR_PIN, HIGH);
 
   // Begin a serial channel
   Serial.begin(9600);
@@ -377,7 +377,7 @@ void calibrateSmartieArmServoStop1() {
   uint16_t current_position = 2000; // [µs]
 
   // Initialise the Smartie Arm Servo to 2000 µs
-  smartieArmServo.attach(smartieArmServoPin);
+  smartieArmServo.attach(SMARTIE_ARM_SERVO_PIN);
   smartieArmServo.writeMicroseconds(current_position);
 
   // Print the introduction
@@ -449,7 +449,7 @@ void calibrateSmartieArmServoStop2() {
   // Initialise the Smartie Arm Servo to the 1st stop
   uint16_t current_position;
   EEPROM.get(eeAddressSmartieArmServoStop1, current_position);
-  smartieArmServo.attach(smartieArmServoPin);
+  smartieArmServo.attach(SMARTIE_ARM_SERVO_PIN);
   smartieArmServo.writeMicroseconds(current_position);
 
   // Print the introduction
@@ -531,7 +531,7 @@ void calibrateSmartieArmServoStop3() {
   // Initialise the Smartie Arm Servo to the 1st stop
   uint16_t current_position;
   EEPROM.get(eeAddressSmartieArmServoStop1, current_position);
-  smartieArmServo.attach(smartieArmServoPin);
+  smartieArmServo.attach(SMARTIE_ARM_SERVO_PIN);
   smartieArmServo.writeMicroseconds(current_position);
 
   // Print the introduction
@@ -719,7 +719,7 @@ void viewSmartieArmServoStop1() {
   // View the calibrated 1st stop of the Smartie Arm Servo
   uint16_t current_position;
   EEPROM.get(eeAddressSmartieArmServoStop1, current_position);
-  smartieArmServo.attach(smartieArmServoPin);
+  smartieArmServo.attach(SMARTIE_ARM_SERVO_PIN);
   smartieArmServo.writeMicroseconds(current_position);
 
   // Print the list of options
@@ -754,7 +754,7 @@ void viewSmartieArmServoStop2() {
   // View the calibrated 2nd stop of the Smartie Arm Servo
   uint16_t current_position;
   EEPROM.get(eeAddressSmartieArmServoStop2, current_position);
-  smartieArmServo.attach(smartieArmServoPin);
+  smartieArmServo.attach(SMARTIE_ARM_SERVO_PIN);
   smartieArmServo.writeMicroseconds(current_position);
 
   // Print the list of options
@@ -789,7 +789,7 @@ void viewSmartieArmServoStop3() {
   // View the calibrated 3rd stop of the Smartie Arm Servo
   uint16_t current_position;
   EEPROM.get(eeAddressSmartieArmServoStop3, current_position);
-  smartieArmServo.attach(smartieArmServoPin);
+  smartieArmServo.attach(SMARTIE_ARM_SERVO_PIN);
   smartieArmServo.writeMicroseconds(current_position);
 
   // Print the list of options
@@ -890,7 +890,7 @@ void calibrateSmartieHopperServoStop1() {
   uint16_t current_position = 2000; // [µs]
 
   // Initialise the Smartie Hopper Servo to 2000 µs
-  smartieHopperServo.attach(smartieHopperServoPin);
+  smartieHopperServo.attach(SMARTIE_HOPPER_SERVO_PIN);
   smartieHopperServo.writeMicroseconds(current_position);
 
   // Print the introduction
@@ -962,7 +962,7 @@ void calibrateSmartieHopperServoStop2() {
   // Initialise the Smartie Hopper Servo to the 1st stop
   uint16_t current_position;
   EEPROM.get(eeAddressSmartieHopperServoStop1, current_position);
-  smartieHopperServo.attach(smartieHopperServoPin);
+  smartieHopperServo.attach(SMARTIE_HOPPER_SERVO_PIN);
   smartieHopperServo.writeMicroseconds(current_position);
 
   // Print the introduction
@@ -1048,7 +1048,7 @@ void viewSmartieHopperServoStop1() {
   // View the calibrated 1st stop of the Smartie Hopper Servo
   uint16_t current_position;
   EEPROM.get(eeAddressSmartieHopperServoStop1, current_position);
-  smartieHopperServo.attach(smartieHopperServoPin);
+  smartieHopperServo.attach(SMARTIE_HOPPER_SERVO_PIN);
   smartieHopperServo.writeMicroseconds(current_position);
 
   // Print the list of options
@@ -1083,7 +1083,7 @@ void viewSmartieHopperServoStop2() {
   // View the calibrated 2nd stop of the Smartie Hopper Servo
   uint16_t current_position;
   EEPROM.get(eeAddressSmartieHopperServoStop2, current_position);
-  smartieHopperServo.attach(smartieHopperServoPin);
+  smartieHopperServo.attach(SMARTIE_HOPPER_SERVO_PIN);
   smartieHopperServo.writeMicroseconds(current_position);
 
   // Print the list of options
