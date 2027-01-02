@@ -10,6 +10,10 @@
 
 #include <Arduino.h>
 
+// The main Arduino functions
+void setup();
+void loop();
+
 // The main Smartie Sorter 3000 management menu
 void printMainMenu();
 

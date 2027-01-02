@@ -105,6 +105,152 @@ void printMainMenu() {
   }
 }
 
+// A function for printing the EEPROM settings menu
+void printEEPROMMenu() {
+
+  // Create a variable for keeping track of the selected EEPROM setting
+  char current_selection = '0';
+
+  // Print the introduction
+  Serial.println(F("EEPROM settings menu"));
+  Serial.println(F("Please select an option..."));
+  Serial.println();
+
+  // Print the list of EEPROM settings
+  Serial.println(F("   1. Initialise the EEPROM"));
+  Serial.println(F("   2. Return to the main menu"));
+  Serial.println();
+
+  // Read the selected EEPROM setting
+  do {
+    current_selection = Serial.read();
+  } while ((current_selection != '1') && (current_selection != '2'));
+
+  // Print a divider
+  printDivider();
+
+  // Call the selected EEPROM setting
+  switch (current_selection) {
+    case '1':
+      confirmInitialiseEEPROM();
+      break;
+    case '2':
+      break;
+  }
+}
+
+// A function asking for confirmation before initialising the EEPROM addresses of new Arduino boards
+void confirmInitialiseEEPROM() {
+
+  // Create a variable for keeping track of the selected confirmation option
+  char current_selection = '0';
+
+  // Print the introduction
+  Serial.println(F("You are about to initialise all of the EEPROM addresses to zero"));
+  Serial.println();
+  Serial.println(F("This will reset the:"));
+  Serial.println();
+  Serial.println(F("   - Operating modes"));
+  Serial.println(F("   - Servo calibration"));
+  Serial.println(F("   - Number of sorted Smarties"));
+  Serial.println(F("   - Number of sorted M&M's"));
+  Serial.println();
+  Serial.println(F("Please confirm..."));
+  Serial.println();
+
+  // Print the list of confirmation options
+  Serial.println(F("   1. Yes"));
+  Serial.println(F("   2. No"));
+  Serial.println();
+
+  // Read the selected confirmation option
+  do {
+    current_selection = Serial.read();
+  } while ((current_selection != '1') && (current_selection != '2'));
+
+  // Take the selected action
+  switch (current_selection) {
+    case '1':
+      // Initialise the EEPROM
+      initialiseEEPROM();
+      break;
+    case '2':
+      // Abort the initialisation process
+      Serial.println(F("Initialisation aborted"));
+      Serial.println();
+      break;
+  }
+
+  Serial.println(F("Please select an option..."));
+  Serial.println();
+
+  // Print the list of navigational options
+  Serial.println(F("   1. Return to the EEPROM settings menu"));
+  Serial.println(F("   2. Return to the main menu"));
+  Serial.println();
+
+  // Read the selected navigational option
+  do {
+    current_selection = Serial.read();
+  } while ((current_selection != '1') && (current_selection != '2'));
+
+  // Print a divider
+  printDivider();
+
+  // Call the selected navigational function
+  switch (current_selection) {
+    case '1':
+      printEEPROMMenu();
+      break;
+    case '2':
+      break;
+  }
+}
+
+// A function for initialising the EEPROM addresses of new Arduino boards
+void initialiseEEPROM() {
+
+  // Read in the EEPROM length
+  const uint16_t eeprom_length = EEPROM.length();
+
+  Serial.println(F("Initialising the EEPROM..."));
+  Serial.println();
+
+  // Initialise the EEPROM
+  for (uint16_t current_address = 0; current_address < eeprom_length; current_address++) {
+    
+    // Reset the current EEPROM address
+    EEPROM.write(current_address, 0);
+
+    // Print the progress
+    if (current_address + 1 == ceil(eeprom_length / 10.0 * 1)) {
+      Serial.println(F("   [=         ]  10%"));
+    } else if (current_address + 1 == ceil(eeprom_length / 10.0 * 2)) {
+      Serial.println(F("   [==        ]  20%"));
+    } else if (current_address + 1 == ceil(eeprom_length / 10.0 * 3)) {
+      Serial.println(F("   [===       ]  30%"));
+    } else if (current_address + 1 == ceil(eeprom_length / 10.0 * 4)) {
+      Serial.println(F("   [====      ]  40%"));
+    } else if (current_address + 1 == ceil(eeprom_length / 10.0 * 5)) {
+      Serial.println(F("   [=====     ]  50%"));
+    } else if (current_address + 1 == ceil(eeprom_length / 10.0 * 6)) {
+      Serial.println(F("   [======    ]  60%"));
+    } else if (current_address + 1 == ceil(eeprom_length / 10.0 * 7)) {
+      Serial.println(F("   [=======   ]  70%"));
+    } else if (current_address + 1 == ceil(eeprom_length / 10.0 * 8)) {
+      Serial.println(F("   [========  ]  80%"));
+    } else if (current_address + 1 == ceil(eeprom_length / 10.0 * 9)) {
+      Serial.println(F("   [========= ]  90%"));
+    }
+  }
+  Serial.println(F("   [==========] 100%"));
+  Serial.println();
+
+  // Print the completion message
+  Serial.println(F("Initialisation complete"));
+  Serial.println();
+}
+
 // A function for printing the sorting data menu
 void printSortingDataMenu() {
 
@@ -147,40 +293,6 @@ void printSortingDataMenu() {
       confirmResetNumberOfSortedMMs();
       break;
     case '5':
-      break;
-  }
-}
-
-// A function for printing the EEPROM settings menu
-void printEEPROMMenu() {
-
-  // Create a variable for keeping track of the selected EEPROM setting
-  char current_selection = '0';
-
-  // Print the introduction
-  Serial.println(F("EEPROM settings menu"));
-  Serial.println(F("Please select an option..."));
-  Serial.println();
-
-  // Print the list of EEPROM settings
-  Serial.println(F("   1. Initialise the EEPROM"));
-  Serial.println(F("   2. Return to the main menu"));
-  Serial.println();
-
-  // Read the selected EEPROM setting
-  do {
-    current_selection = Serial.read();
-  } while ((current_selection != '1') && (current_selection != '2'));
-
-  // Print a divider
-  printDivider();
-
-  // Call the selected EEPROM setting
-  switch (current_selection) {
-    case '1':
-      confirmInitialiseEEPROM();
-      break;
-    case '2':
       break;
   }
 }
@@ -1233,112 +1345,6 @@ void viewSortedMMs() {
     case '2':
       break;
   }
-}
-
-// A function asking for confirmation before initialising the EEPROM of new Arduino boads
-void confirmInitialiseEEPROM() {
-
-  // Create a variable for keeping track of the selected confirmation option
-  char current_selection = '0';
-
-  // Print the introduction
-  Serial.println(F("You are about to initialise all of the EEPROM values to zero"));
-  Serial.println();
-  Serial.println(F("This will reset the:"));
-  Serial.println();
-  Serial.println(F("   - Operating modes"));
-  Serial.println(F("   - Number of sorted Smarties"));
-  Serial.println(F("   - Number of sorted M&M's"));
-  Serial.println();
-  Serial.println(F("Please confirm..."));
-  Serial.println();
-
-  // Print the list of confirmation options
-  Serial.println(F("   1. Yes"));
-  Serial.println(F("   2. No"));
-  Serial.println();
-
-  // Read the selected confirmation option
-  do {
-    current_selection = Serial.read();
-  } while ((current_selection != '1') && (current_selection != '2'));
-
-  // Take the selected action
-  switch (current_selection) {
-    case '1':
-      // Initialise the EEPROM
-      initialiseEEPROM();
-      break;
-    case '2':
-      // Abort the initialisation process
-      Serial.println(F("Initialisation aborted"));
-      Serial.println();
-      break;
-  }
-
-  Serial.println(F("Please select an option..."));
-  Serial.println();
-
-  // Print the list of navigational options
-  Serial.println(F("   1. Return to the EEPROM settings menu"));
-  Serial.println(F("   2. Return to the main menu"));
-  Serial.println();
-
-  // Read the selected navigational option
-  do {
-    current_selection = Serial.read();
-  } while ((current_selection != '1') && (current_selection != '2'));
-
-  // Print a divider
-  printDivider();
-
-  // Call the selected navigational function
-  switch (current_selection) {
-    case '1':
-      printEEPROMMenu();
-      break;
-    case '2':
-      break;
-  }
-}
-
-// A function for initialising the EEPROM of new Arduino boads
-void initialiseEEPROM() {
-
-  Serial.println(F("Initialising the EEPROM..."));
-  Serial.println();
-
-  // Initialise the EEPROM
-  for (int i = 0; i < EEPROM.length(); i++) {
-    EEPROM.write(i, 0);
-
-    // Print the progress
-    if (i == round(EEPROM.length() / 10 * 1)) {
-      Serial.println(F("   10%"));
-    } else if (i == round(EEPROM.length() / 10 * 2)) {
-      Serial.println(F("   20%"));
-    } else if (i == round(EEPROM.length() / 10 * 3)) {
-      Serial.println(F("   30%"));
-    } else if (i == round(EEPROM.length() / 10 * 4)) {
-      Serial.println(F("   40%"));
-    } else if (i == round(EEPROM.length() / 10 * 5)) {
-      Serial.println(F("   50%"));
-    } else if (i == round(EEPROM.length() / 10 * 6)) {
-      Serial.println(F("   60%"));
-    } else if (i == round(EEPROM.length() / 10 * 7)) {
-      Serial.println(F("   70%"));
-    } else if (i == round(EEPROM.length() / 10 * 8)) {
-      Serial.println(F("   80%"));
-    } else if (i == round(EEPROM.length() / 10 * 9)) {
-      Serial.println(F("   90%"));
-    }
-  }
-  Serial.println(F("   100%"));
-  Serial.println();
-
-  // Print the completion message
-  Serial.println(F("Initialisation complete"));
-  Serial.println();
 }
 
 // A function asking for confirmation before resetting the number of sorted Smarties stored in the EEPROM
